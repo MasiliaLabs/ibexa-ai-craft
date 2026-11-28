@@ -96,10 +96,6 @@ final class ContentCatalog
             }
 
             $types = $this->contentTypeService->loadContentTypes($group);
-            if (!is_iterable($types)) {
-                continue;
-            }
-
             foreach ($types as $type) {
                 $allTypes[] = $type;
             }

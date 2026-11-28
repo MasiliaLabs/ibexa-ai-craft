@@ -163,10 +163,6 @@ final class BlockCatalog
         }
 
         $types = $this->contentTypeService->loadContentTypes($group);
-        if (!is_iterable($types)) {
-            return [];
-        }
-
         return is_array($types) ? array_values($types) : iterator_to_array($types, false);
     }
 }

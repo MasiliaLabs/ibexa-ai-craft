@@ -89,7 +89,7 @@ final readonly class ItemsCreator
     }
 
     /**
-     * @param list<array<string, mixed>> $items
+     * @param array<mixed> $items what the model sent: nothing says yet that it is a list of objects
      */
     private function itemsProblem(ContentType $parentType, string $linkField, array $items, int $depth): ?string
     {
@@ -155,7 +155,7 @@ final readonly class ItemsCreator
 
         $folder = $this->holdsPageBlocks($info->getContentType()->identifier, $linkField)
             ? (new BlocksFolders($this->repository, $this->conventionsSource))->ensure($contentId, $lang)
-            : $this->folderUnder($info->getMainLocation()->id, trim(($info->name ?? 'items') . ' items') ?: 'items', $lang);
+            : $this->folderUnder($info->getMainLocation()->id, trim($info->name . ' items') ?: 'items', $lang);
 
         $ids = [];
         foreach ($items as $item) {

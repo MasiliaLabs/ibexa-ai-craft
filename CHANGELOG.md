@@ -5,6 +5,7 @@ All notable changes to `masilia/ibexa-ai-craft` are documented here. The format 
 ## [Unreleased]
 
 ### Changed
+- PHPStan has no baseline any more: the remarks were fixed (the `$items` of the model are typed as untrusted, two dead `is_iterable()` guards and a redundant `??` are gone).
 - **Breaking:** requires `masilia/ibexa-ai` `^3.0` (it was `^2.0 || ^3.0`) and `masilia/ibexa-sites` `^0.3` (it was `^0.1 || ^0.2 || ^0.3`): the lower bounds were not tested, and a `--prefer-lowest` run is now part of the CI.
 
 ## [3.0.0] - 2026-11-27
