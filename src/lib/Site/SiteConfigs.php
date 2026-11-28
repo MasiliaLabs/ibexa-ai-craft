@@ -74,6 +74,11 @@ final readonly class SiteConfigs
     {
         $has = static fn (string $key): bool => array_key_exists($key, $arguments);
         $text = static fn (string $key, ?string $keep): ?string => array_key_exists($key, $arguments) ? (trim((string) $arguments[$key]) === '' ? null : trim((string) $arguments[$key])) : $keep;
+        /**
+         * @param list<SiteAccessDefinition> $keep
+         *
+         * @return list<SiteAccessDefinition>
+         */
         $list = fn (string $key, array $keep): array => array_key_exists($key, $arguments)
             ? array_values(array_map(fn (mixed $row): SiteAccessDefinition => $this->definition((array) $row), (array) $arguments[$key]))
             : $keep;

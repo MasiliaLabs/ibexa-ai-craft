@@ -111,6 +111,6 @@ final class PageBlockMoveCapability extends AbstractCapability
         }
         array_splice($others, $position, 0, [$block]);
 
-        return $others;
+        return array_values($others);
     }
 }
