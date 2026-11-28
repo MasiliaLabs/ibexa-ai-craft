@@ -87,7 +87,9 @@ final class PageBlockMoveCapability extends AbstractCapability
         $order = $this->reordered($arguments);
         $this->writer->update((int) $arguments['content_id'], [$this->conventionsSource->conventions()->blocksField => $order], $this->languages->default());
 
-        return CapabilityResult::ok(sprintf('Block %d is now at position %d', (int) $arguments['block_content_id'], array_search((int) $arguments['block_content_id'], $order, true)), ['blocks' => $order]);
+        $position = array_search((int) $arguments['block_content_id'], $order, true);
+
+        return CapabilityResult::ok(sprintf('Block %d is now at position %d', (int) $arguments['block_content_id'], $position === false ? 0 : $position), ['blocks' => $order]);
     }
 
     /**

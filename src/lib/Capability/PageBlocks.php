@@ -39,7 +39,7 @@ readonly class PageBlocks
     }
 
     /**
-     * @return list<array{position: int, content_id: int, type: string, name: string, items: int|null}>
+     * @return list<array{position: int, content_id: int, type: string, name: string|null, items: int|null}>
      */
     public function describe(int $pageId): array
     {

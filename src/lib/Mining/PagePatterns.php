@@ -80,7 +80,7 @@ final class PagePatterns
             }
             ksort($fields);
             $blockTypes[] = [
-                'type' => (string) $type,
+                'type' => $type,
                 'uses' => $n,
                 'pages' => $inPages[$type],
                 'share' => round($inPages[$type] / $count, 2),
@@ -94,8 +94,16 @@ final class PagePatterns
 
             return array_map(static fn (string $type, int $n): array => ['type' => $type, 'share' => round($n / $count, 2)], array_keys(array_slice($tally, 0, 3, true)), array_slice($tally, 0, 3, true));
         };
-        usort($transitions, static fn (array $a, array $b): int => $b['count'] <=> $a['count'] ?: strcmp($a['from'] . $a['to'], $b['from'] . $b['to']));
-        usort($sequences, static fn (array $a, array $b): int => $b['pages'] <=> $a['pages'] ?: strcmp(implode($a['blocks']), implode($b['blocks'])));
+        usort($transitions, static function (array $a, array $b): int {
+            $byCount = $b['count'] <=> $a['count'];
+
+            return $byCount !== 0 ? $byCount : strcmp($a['from'] . $a['to'], $b['from'] . $b['to']);
+        });
+        usort($sequences, static function (array $a, array $b): int {
+            $byPages = $b['pages'] <=> $a['pages'];
+
+            return $byPages !== 0 ? $byPages : strcmp(implode($a['blocks']), implode($b['blocks']));
+        });
 
         return [
             'pages' => $count,

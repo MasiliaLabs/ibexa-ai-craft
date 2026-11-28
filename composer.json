@@ -25,6 +25,12 @@
         "security": "https://github.com/MasiliaLabs/ibexa-ai-craft/security/policy"
     },
     "type": "ibexa-bundle",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/MasiliaLabs/ibexa-dev-tools"
+        }
+    ],
     "require": {
         "php": ">=8.3",
         "ibexa/core": "^5.0",
@@ -39,6 +45,7 @@
         "symfony/http-kernel": "^7.4"
     },
     "require-dev": {
+        "masilia/ibexa-dev-tools": "^0.1",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5"
     },

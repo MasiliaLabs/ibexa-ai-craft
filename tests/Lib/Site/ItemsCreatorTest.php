@@ -19,7 +19,6 @@ use Masilia\IbexaAiCraft\Tests\Lib\Catalog\BlockCatalogFactoryTrait;
 use Masilia\IbexaAiCraft\Tests\Lib\Catalog\FakeContentType;
 use Masilia\IbexaAiCraft\Tests\Lib\Catalog\FakeFieldDefinition;
 use PHPUnit\Framework\TestCase;
-use RuntimeException;
 
 final class ItemsCreatorTest extends TestCase
 {
@@ -48,9 +47,16 @@ final class ItemsCreatorTest extends TestCase
             'card_item' => $this->type('card_item', ['title' => ['ibexa_string', []]]),
         ];
 
+        // A content as Ibexa loads it, but with no location: what its properties say is read through __get().
         $info = $this->createMock(ContentInfo::class);
         $info->method('getContentType')->willReturn($page);
-        $info->method('getMainLocation')->willThrowException(new RuntimeException('The content has no location.'));
+        $info->method('__get')->willReturnCallback(static fn (string $property): mixed => [
+            'id' => 100,
+            'remoteId' => 'page-remote-id',
+            'mainLanguageCode' => 'eng-GB',
+            'name' => 'Page',
+            'mainLocationId' => null,
+        ][$property] ?? null);
         $contents = $this->createMock(ContentService::class);
         $contents->method('loadContentInfo')->willReturnCallback(static fn (int $id) => $id === 100 ? $info : throw new \Ibexa\Core\Base\Exceptions\NotFoundException('content', $id));
         $typeService = $this->createMock(ContentTypeService::class);

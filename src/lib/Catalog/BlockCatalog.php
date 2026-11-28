@@ -65,7 +65,7 @@ final class BlockCatalog
         foreach ($this->loadBlockTypes() as $type) {
             $blocks[$type->getIdentifier()] = [
                 'identifier' => $type->getIdentifier(),
-                'name' => $type->getName(),
+                'name' => $type->getName() ?? $type->getIdentifier(),
                 'fields' => $this->schemas->fields($type),
             ];
         }
@@ -108,7 +108,7 @@ final class BlockCatalog
 
         $lines = ['Available block types:'];
         foreach ($blocks as $info) {
-            $identifier = (string) $info['identifier'];
+            $identifier = $info['identifier'];
             if ($identifier === '') {
                 continue;
             }
@@ -139,13 +139,15 @@ final class BlockCatalog
     private function fieldSuffix(array $fieldInfo): string
     {
         $type = (string) ($fieldInfo['type'] ?? '');
-        if ($type === self::MATRIX && !empty($fieldInfo['columns'])) {
-            $cols = array_column($fieldInfo['columns'], 'identifier');
+        $columns = $fieldInfo['columns'] ?? null;
+        if ($type === self::MATRIX && is_array($columns) && $columns !== []) {
+            $cols = array_column($columns, 'identifier');
 
             return '[' . implode(',', $cols) . ']';
         }
-        if ($type === self::RELATION_LIST && !empty($fieldInfo['allowedTypes'])) {
-            return '<' . implode('|', $fieldInfo['allowedTypes']) . '>';
+        $allowedTypes = $fieldInfo['allowedTypes'] ?? null;
+        if ($type === self::RELATION_LIST && is_array($allowedTypes) && $allowedTypes !== []) {
+            return '<' . implode('|', $allowedTypes) . '>';
         }
 
         return '';

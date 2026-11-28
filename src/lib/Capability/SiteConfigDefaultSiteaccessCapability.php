@@ -66,7 +66,7 @@ final class SiteConfigDefaultSiteaccessCapability extends AbstractCapability
     {
         $name = trim((string) ($arguments['siteaccess'] ?? ''));
 
-        return new Preview('Choose the default siteaccess', [['Now', (string) ($this->settings->defaultSiteaccess() ?? 'the project\'s (YAML)')], ['Then', $name === '' ? 'the project\'s (YAML)' : $name]], ['It answers for every host that no siteaccess knows.']);
+        return new Preview('Choose the default siteaccess', [['Now', $this->settings->defaultSiteaccess() ?? 'the project\'s (YAML)'], ['Then', $name === '' ? 'the project\'s (YAML)' : $name]], ['It answers for every host that no siteaccess knows.']);
     }
 
     public function execute(array $arguments): CapabilityResult

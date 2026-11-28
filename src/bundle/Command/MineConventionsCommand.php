@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Masilia\Bundle\IbexaAiCraft\Command;
 
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
-use Ibexa\Core\Repository\Values\User\UserReference;
+use Ibexa\Contracts\Core\Repository\UserService;
 use Masilia\Contracts\IbexaAi\Site\SiteLocations;
 use Masilia\IbexaAiCraft\Mining\ConventionMiner;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -26,6 +26,7 @@ final class MineConventionsCommand extends Command
         private readonly ConventionMiner $miner,
         private readonly SiteLocations $resolver,
         private readonly PermissionResolver $permissions,
+        private readonly UserService $users,
     ) {
         parent::__construct();
     }
@@ -42,7 +43,8 @@ final class MineConventionsCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
-        $this->permissions->setCurrentUserReference(new UserReference((int) $input->getOption('user')));
+        // A user loaded through the API is a user reference: no need for Ibexa's internal implementation of one.
+        $this->permissions->setCurrentUserReference($this->users->loadUser((int) $input->getOption('user')));
 
         $root = $this->resolver->rootLocationId((string) $input->getArgument('siteaccess'));
         if ($root === null || $root <= 0) {
@@ -52,7 +54,7 @@ final class MineConventionsCommand extends Command
         }
         $result = $this->miner->mine($root, (int) $input->getOption('pages'));
 
-        if ($input->getOption('json')) {
+        if ($input->getOption('json') === true) {
             $output->writeln((string) json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
             return Command::SUCCESS;
@@ -73,11 +75,11 @@ final class MineConventionsCommand extends Command
                 $b['uses'],
                 (int) round($b['share'] * 100) . '%',
                 $b['avg_children'] ?? '',
-                implode(', ', array_map(static fn (string $f, float $r): string => sprintf('%s %d%%', $f, round($r * 100)), array_keys($b['fields']), $b['fields'])),
+                implode(', ', array_map(static fn (int|string $f, float $r): string => sprintf('%s %d%%', $f, (int) round($r * 100)), array_keys($b['fields']), $b['fields'])),
             ], $result['block_types']),
         );
-        $io->writeln('First block: ' . implode(', ', array_map(static fn (array $f): string => sprintf('%s (%d%%)', $f['type'], round($f['share'] * 100)), $result['first_block'])));
-        $io->writeln('Last block:  ' . implode(', ', array_map(static fn (array $f): string => sprintf('%s (%d%%)', $f['type'], round($f['share'] * 100)), $result['last_block'])));
+        $io->writeln('First block: ' . implode(', ', array_map(static fn (array $f): string => sprintf('%s (%d%%)', $f['type'], (int) round($f['share'] * 100)), $result['first_block'])));
+        $io->writeln('Last block:  ' . implode(', ', array_map(static fn (array $f): string => sprintf('%s (%d%%)', $f['type'], (int) round($f['share'] * 100)), $result['last_block'])));
         $io->section('Common sequences');
         $io->listing(array_map(static fn (array $s): string => sprintf('%d page(s): %s', $s['pages'], implode(' > ', $s['blocks'])), $result['sequences']));
         if ($result['accepted_but_unused'] !== []) {

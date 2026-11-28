@@ -186,7 +186,7 @@ final readonly class SiteConfigs
             ['Status', $site->status->value],
             ['Root location', (string) $site->rootLocationId],
             ['Design', $site->design],
-            ['Siteaccesses', $shown($site->siteaccesses) ?: 'none'],
+            ['Siteaccesses', $site->siteaccesses !== [] ? $shown($site->siteaccesses) : 'none'],
         ];
         foreach ([['Admin siteaccesses', $shown($site->adminSiteaccesses)], ['Base group', (string) $site->base], ['Files directory', (string) $site->varDir], ['Layout', (string) $site->layoutRemoteId], ['Session cookie domain', (string) $site->sessionCookieDomain]] as [$label, $value]) {
             if ($value !== '') {
