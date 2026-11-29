@@ -4,29 +4,20 @@ All notable changes to `masilia/ibexa-ai-craft` are documented here. The format 
 
 ## [Unreleased]
 
-### Changed
-- The classes of the library (`src/lib`) and of the bundle (`src/bundle`) are marked `@internal`, with the exception of the bundle class: what a project can rely on is the contracts, the configuration, the console commands, the routes and the Twig functions, as it always was. Nothing changes at run time.
-- The release workflow compares the version with the previous one (`roave/backward-compatibility-check`) and reports what it finds; it never stops a release.
+## [4.0.0] - 2026-11-30
 
 ### Removed
 - **Breaking:** the capability `newsletter.subscribers.list` is a capability of `masilia/ibexa-newsletter` (same name, same behaviour, with a skill of its own): install that package to keep it. The sentence about it leaves the skill of this package.
 
 ### Changed
 - **Breaking:** requires `masilia/ibexa-blocks` `^0.9 || ^0.10` (it was `^0.8`), see [UPGRADE.md](UPGRADE.md). The conventions of the front office are read through its contract `Masilia\Contracts\IbexaBlocks\SharedConventions` instead of the `SettingsProvider` of its bundle.
-- PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools` 0.2): this package uses the others through their contracts.
-
-### Changed
-- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
-
-### Changed
-- PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency). What changes for a user:
-  - `masilia:ai:craft:mine` loads the user with the user service instead of building Ibexa's internal `UserReference`; it needs the `UserService` (autowired).
-  - A block type or a content type with no name in the language is listed under its identifier (it was listed with a null name).
-  - The `generate_images` argument of `site.create_structure` is read as a boolean (`false`, `"false"`, `0` and `"no"` turn it off; it was PHP truthiness).
-  - `pages[].children` that is null or empty means no children; any other value is checked as pages and refused when it is not.
-  - The mining and the explorer type the facts they read (`RelationList` values, the main location of a content, which is an error when a content has none).
-- PHPStan has no baseline any more: the remarks were fixed (the `$items` of the model are typed as untrusted, two dead `is_iterable()` guards and a redundant `??` are gone).
 - **Breaking:** requires `masilia/ibexa-ai` `^3.0` (it was `^2.0 || ^3.0`) and `masilia/ibexa-sites` `^0.3` (it was `^0.1 || ^0.2 || ^0.3`): the lower bounds were not tested, and a `--prefer-lowest` run is now part of the CI.
+- The classes of the library (`src/lib`) and of the bundle (`src/bundle`) are marked `@internal`, with the exception of the bundle class: what a project can rely on is the contracts, the configuration, the console commands, the routes and the Twig functions, as it always was. Nothing changes at run time.
+- The release workflow compares the version with the previous one (`roave/backward-compatibility-check`) and reports what it finds; it never stops a release.
+- PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools` 0.2): this package uses the others through their contracts.
+- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
+- PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency). What changes for a user:
+- PHPStan has no baseline any more: the remarks were fixed (the `$items` of the model are typed as untrusted, two dead `is_iterable()` guards and a redundant `??` are gone).
 
 ## [3.0.0] - 2026-11-27
 
@@ -105,7 +96,8 @@ First release: how Masilia sites are built, for the Ibexa AI OS.
 - `site.conventions`: how the pages of a site are built, mined from the pages themselves.
 - A self-test scenario for the page-of-blocks flow.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/3.0.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.0.0...HEAD
+[4.0.0]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/3.0.0...4.0.0
 [3.0.0]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/2.3.3...3.0.0
 [2.3.3]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/2.3.2...2.3.3
 [2.3.2]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/2.3.1...2.3.2
