@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\Bundle\IbexaAiCraft\DependencyInjection;
 
-use Masilia\Bundle\IbexaBlocks\Site\SettingsProvider;
+use Masilia\Contracts\IbexaBlocks\SharedConventions;
 use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 
@@ -20,7 +20,7 @@ final readonly class BlocksConventions implements ConventionsSource
     /**
      * @param array<string, mixed> $own The "conventions" node of this bundle
      */
-    public function __construct(private array $own, private ?SettingsProvider $blocks = null)
+    public function __construct(private array $own, private ?SharedConventions $blocks = null)
     {
     }
 
@@ -30,12 +30,7 @@ final readonly class BlocksConventions implements ConventionsSource
             return Conventions::fromSettings($this->own);
         }
 
-        $c = $this->blocks->conventions();
-        $shared = [
-            'page_type' => $c->pageType, 'blocks_field' => $c->blocksField, 'items_field' => $c->itemsField,
-            'items_field_by_type' => $c->itemsFieldByType, 'block_group' => $c->blockGroup, 'content_groups' => $c->contentGroups,
-            'blocks_folder_suffix' => $c->blocksFolderSuffix,
-        ];
+        $shared = $this->blocks->sharedConventions();
 
         return Conventions::fromSettings(array_replace($this->own, array_intersect_key($shared, array_flip(self::SHARED))));
     }

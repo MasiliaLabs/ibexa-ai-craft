@@ -5,6 +5,10 @@ All notable changes to `masilia/ibexa-ai-craft` are documented here. The format 
 ## [Unreleased]
 
 ### Changed
+- **Breaking:** requires `masilia/ibexa-blocks` `^0.9` (it was `^0.8`), see [UPGRADE.md](UPGRADE.md). The conventions of the front office are read through its contract `Masilia\Contracts\IbexaBlocks\SharedConventions` instead of the `SettingsProvider` of its bundle.
+- PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools` 0.2): this package uses the others through their contracts.
+
+### Changed
 - The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
 
 ### Changed
