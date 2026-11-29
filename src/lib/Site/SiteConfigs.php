@@ -74,14 +74,6 @@ final readonly class SiteConfigs
     {
         $has = static fn (string $key): bool => array_key_exists($key, $arguments);
         $text = static fn (string $key, ?string $keep): ?string => array_key_exists($key, $arguments) ? (trim((string) $arguments[$key]) === '' ? null : trim((string) $arguments[$key])) : $keep;
-        /**
-         * @param list<SiteAccessDefinition> $keep
-         *
-         * @return list<SiteAccessDefinition>
-         */
-        $list = fn (string $key, array $keep): array => array_key_exists($key, $arguments)
-            ? array_values(array_map(fn (mixed $row): SiteAccessDefinition => $this->definition((array) $row), (array) $arguments[$key]))
-            : $keep;
 
         $layout = $current?->layoutRemoteId;
         if ($has('layout_id')) {
@@ -96,13 +88,13 @@ final readonly class SiteConfigs
             $current !== null ? $current->status : SiteStatus::Draft,
             $has('root_location_id') ? (int) $arguments['root_location_id'] : (int) $current?->rootLocationId,
             $has('design') ? trim((string) $arguments['design']) : (string) $current?->design,
-            $list('siteaccesses', $current !== null ? $current->siteaccesses : []),
+            $this->siteaccessList($arguments, 'siteaccesses', $current !== null ? $current->siteaccesses : []),
             $text('base', $current?->base),
             $text('session_cookie_domain', $current?->sessionCookieDomain),
             $text('admin_siteaccess', $current?->adminSiteaccess),
             $text('var_dir', $current?->varDir),
             $layout,
-            $list('admin_siteaccesses', $current !== null ? $current->adminSiteaccesses : []),
+            $this->siteaccessList($arguments, 'admin_siteaccesses', $current !== null ? $current->adminSiteaccesses : []),
         );
     }
 
@@ -200,5 +192,22 @@ final readonly class SiteConfigs
         }
 
         return $rows;
+    }
+
+    /**
+     * The siteaccesses the arguments give under a key, or the ones to keep when they do not give the key.
+     *
+     * @param array<string, mixed>       $arguments
+     * @param list<SiteAccessDefinition> $keep
+     *
+     * @return list<SiteAccessDefinition>
+     */
+    private function siteaccessList(array $arguments, string $key, array $keep): array
+    {
+        if (!array_key_exists($key, $arguments)) {
+            return $keep;
+        }
+
+        return array_values(array_map(fn (mixed $row): SiteAccessDefinition => $this->definition((array) $row), (array) $arguments[$key]));
     }
 }
