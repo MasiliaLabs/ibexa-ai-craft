@@ -14,7 +14,7 @@ With the Masilia recipes endpoint in the `composer.json` (`https://api.github.co
 - `page.*` / `site.*`: explore a site, mine its conventions from its own pages, create a site structure (container, layout, home page, media folders) in one transaction, add blocks and child items, move/remove blocks.
 - `site.config.*`: list, describe, create, update, set status, delete, default siteaccess, over `ibexa-sites`.
 - `theme.*`: check a design (every block type shown has a template), list themes, and `theme.create` (writes files: **off** unless `masilia_ibexa_ai_craft.theme_creation: true`).
-- Lists, item kinds, newsletter subscribers (contracts of `ibexa-blocks`). `masilia:ai:os:selftest <locationId>` includes a page-of-blocks scenario.
+- Lists and item kinds (contracts of `ibexa-blocks`). The newsletter subscribers are a capability of `masilia/ibexa-newsletter`. `masilia:ai:os:selftest <locationId>` includes a page-of-blocks scenario.
 
 ## Configure
 ```yaml

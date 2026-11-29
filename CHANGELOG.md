@@ -8,8 +8,11 @@ All notable changes to `masilia/ibexa-ai-craft` are documented here. The format 
 - The classes of the library (`src/lib`) and of the bundle (`src/bundle`) are marked `@internal`, with the exception of the bundle class: what a project can rely on is the contracts, the configuration, the console commands, the routes and the Twig functions, as it always was. Nothing changes at run time.
 - The release workflow compares the version with the previous one (`roave/backward-compatibility-check`) and reports what it finds; it never stops a release.
 
+### Removed
+- **Breaking:** the capability `newsletter.subscribers.list` is a capability of `masilia/ibexa-newsletter` (same name, same behaviour, with a skill of its own): install that package to keep it. The sentence about it leaves the skill of this package.
+
 ### Changed
-- **Breaking:** requires `masilia/ibexa-blocks` `^0.9` (it was `^0.8`), see [UPGRADE.md](UPGRADE.md). The conventions of the front office are read through its contract `Masilia\Contracts\IbexaBlocks\SharedConventions` instead of the `SettingsProvider` of its bundle.
+- **Breaking:** requires `masilia/ibexa-blocks` `^0.9 || ^0.10` (it was `^0.8`), see [UPGRADE.md](UPGRADE.md). The conventions of the front office are read through its contract `Masilia\Contracts\IbexaBlocks\SharedConventions` instead of the `SettingsProvider` of its bundle.
 - PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools` 0.2): this package uses the others through their contracts.
 
 ### Changed

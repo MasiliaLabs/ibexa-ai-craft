@@ -19,7 +19,7 @@ A layer on [`masilia/ibexa-ai`](https://github.com/MasiliaLabs/ibexa-ai) that te
 - **Pages and sites**: `page.*` and `site.*` capabilities to explore a site, mine its conventions from its own pages, create a site structure (container, home page, layout configuration) in one transaction, and add blocks and their child items to a page.
 - **Site registry**: `site.config.*` capabilities (list, describe, create, update, set status, delete, default siteaccess) over [`masilia/ibexa-sites`](https://github.com/MasiliaLabs/ibexa-sites).
 - **Themes**: `theme.*` capabilities to check the design of a site (every block type shown has a template) and, when you allow it, to create a theme that extends another. Writing files is **off by default**.
-- **Lists, item kinds and newsletter subscribers** as capabilities, on the contracts of `masilia/ibexa-blocks`.
+- **Lists and item kinds** as capabilities, on the contracts of `masilia/ibexa-blocks`. (The newsletter subscribers are read with [`masilia/ibexa-newsletter`](https://github.com/MasiliaLabs/ibexa-newsletter).)
 - **Self-test scenario** for the page-of-blocks flow, added to `masilia:ai:os:selftest`.
 
 ## Requirements

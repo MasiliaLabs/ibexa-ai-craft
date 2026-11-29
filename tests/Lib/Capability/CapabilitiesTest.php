@@ -25,7 +25,6 @@ use Masilia\IbexaAiCraft\Capability\CreateStructureCapability;
 use Masilia\IbexaAiCraft\Capability\ExploreCapability;
 use Masilia\IbexaAiCraft\Capability\ItemTypesCapability;
 use Masilia\IbexaAiCraft\Capability\ListPreviewCapability;
-use Masilia\IbexaAiCraft\Capability\NewsletterSubscribersCapability;
 use Masilia\IbexaAiCraft\Capability\PageBlockMoveCapability;
 use Masilia\IbexaAiCraft\Capability\PageBlockRemoveCapability;
 use Masilia\IbexaAiCraft\Capability\PageBlocks;
@@ -83,7 +82,6 @@ final class CapabilitiesTest extends TestCase
             new ThemeCheckCapability($test->createStub(Themes::class)),
             new ThemeCreateCapability($test->createStub(Themes::class)),
             new ListPreviewCapability($test->createStub(ListPreview::class)),
-            new NewsletterSubscribersCapability(),
             new SiteConfigListCapability($registry, $settings, $configs),
             new SiteConfigDescribeCapability($registry, $settings, $test->createStub(SiteOptions::class), $configs),
             new SiteConfigCreateCapability($registry, $configs),
@@ -101,7 +99,7 @@ final class CapabilitiesTest extends TestCase
     public function testItIsNamedDescribedAndFollowsItsOwnExamples(Capability $capability): void
     {
         self::assertMatchesRegularExpression('/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/', $capability->name());
-        self::assertContains(explode('.', $capability->name())[0], ['site', 'page', 'theme', 'list', 'newsletter', 'item']);
+        self::assertContains(explode('.', $capability->name())[0], ['site', 'page', 'theme', 'list', 'item']);
         self::assertNotSame('', $capability->summary());
         self::assertGreaterThan(40, strlen($capability->description()));
         self::assertSame('object', $capability->inputSchema()['type']);
