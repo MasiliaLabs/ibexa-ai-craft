@@ -28,7 +28,7 @@ final class ListPreviewCapability extends AbstractCapability
     public function description(): string
     {
         return 'Gives the latest visible contents of a content type, in the order the front office lists them in a grid or a slider that fills itself. '
-            . 'Use it to check what a list block will show before or after adding items.';
+            .'Use it to check what a list block will show before or after adding items.';
     }
 
     public function inputSchema(): array

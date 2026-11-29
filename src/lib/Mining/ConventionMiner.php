@@ -8,7 +8,6 @@ use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Core\FieldType\RelationList\Value as RelationListValue;
-use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Throwable;
 
@@ -18,7 +17,7 @@ use Throwable;
  */
 final readonly class ConventionMiner
 {
-    private const MAX_BLOCKS_PER_PAGE = 40;
+    private const int MAX_BLOCKS_PER_PAGE = 40;
 
     public function __construct(
         private Repository $repository,
@@ -71,7 +70,7 @@ final readonly class ConventionMiner
             }
 
             $blocks = [];
-            foreach (array_slice(array_map('intval', $ids), 0, self::MAX_BLOCKS_PER_PAGE) as $blockId) {
+            foreach (array_slice(array_map(intval(...), $ids), 0, self::MAX_BLOCKS_PER_PAGE) as $blockId) {
                 try {
                     $block = $contents->loadContent($blockId);
                 } catch (Throwable) {

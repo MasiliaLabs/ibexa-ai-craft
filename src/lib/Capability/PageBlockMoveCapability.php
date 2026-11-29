@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAiCraft\Capability;
 
-use Masilia\IbexaAiCraft\Support\Conventions;
-use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAiCraft\Support\ConventionsSource;
+use RuntimeException;
 
 final class PageBlockMoveCapability extends AbstractCapability
 {
@@ -66,7 +66,7 @@ final class PageBlockMoveCapability extends AbstractCapability
     {
         try {
             $this->reordered($arguments);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return $e->getMessage();
         }
 
@@ -102,12 +102,12 @@ final class PageBlockMoveCapability extends AbstractCapability
         $ids = $this->blocks->ids((int) $arguments['content_id']);
         $block = (int) $arguments['block_content_id'];
         if (!in_array($block, $ids, true)) {
-            throw new \RuntimeException(sprintf('The block %d is not on this page: see page.describe.', $block));
+            throw new RuntimeException(sprintf('The block %d is not on this page: see page.describe.', $block));
         }
         $others = array_values(array_filter($ids, static fn (int $id): bool => $id !== $block));
         $position = (int) $arguments['position'];
         if ($position > count($others)) {
-            throw new \RuntimeException(sprintf('The page has %d blocks: the last position is %d.', count($ids), count($ids) - 1));
+            throw new RuntimeException(sprintf('The page has %d blocks: the last position is %d.', count($ids), count($ids) - 1));
         }
         array_splice($others, $position, 0, [$block]);
 

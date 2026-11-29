@@ -6,15 +6,16 @@ namespace Masilia\IbexaAiCraft\Tests\Lib\Site;
 
 use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
+use Masilia\Contracts\IbexaAi\Site\SiteLocations;
+use Masilia\Contracts\IbexaBlocks\ShownBlocks;
 use Masilia\IbexaAiCraft\Catalog\ContentCatalog;
 use Masilia\IbexaAiCraft\Site\ParentCandidates;
 use Masilia\IbexaAiCraft\Site\SiteExplorer;
 use Masilia\IbexaAiCraft\Site\SiteTree;
 use Masilia\IbexaAiCraft\Support\Conventions;
-use Masilia\Contracts\IbexaAi\Site\SiteLocations;
-use Masilia\Contracts\IbexaBlocks\ShownBlocks;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
+use RuntimeException;
 
 final class SiteExplorerTest extends TestCase
 {
@@ -39,14 +40,14 @@ final class SiteExplorerTest extends TestCase
         $tree->method('under')->willReturnCallback(function (int $root, int $depth) use ($treeFails): array {
             $this->asked[] = ['tree', $root];
             if ($treeFails) {
-                throw new \RuntimeException('search is down');
+                throw new RuntimeException('search is down');
             }
 
             return ['root_location_id' => $root, 'total_items' => 1, 'children' => [['location_id' => 50, 'content_id' => 60, 'content_type' => 'page', 'name' => 'About']]];
         });
         $parents = $this->createMock(ParentCandidates::class);
         $parents->method('under')->willReturnCallback(function (int $root, string $type): array {
-            $this->asked[] = ['parents:' . $type, $root];
+            $this->asked[] = ['parents:'.$type, $root];
 
             return [['location_id' => 50, 'name' => 'About', 'content_type' => $type]];
         });
@@ -130,7 +131,7 @@ final class SiteExplorerTest extends TestCase
 
     public function testBlocksTheThemeOfTheSiteHasNoTemplateForAreNotOffered(): void
     {
-        $shown = new class() implements ShownBlocks {
+        $shown = new class implements ShownBlocks {
             public ?string $asked = null;
 
             public function forSiteaccess(string $siteaccess): array

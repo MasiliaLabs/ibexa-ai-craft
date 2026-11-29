@@ -8,17 +8,18 @@ use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\Repository;
-use Ibexa\Contracts\Core\Repository\Values\Content\Language;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
+use Ibexa\Contracts\Core\Repository\Values\Content\Language;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinitionCollection;
-use Masilia\IbexaAi\Ibexa\Content\EnabledLanguages;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
+use Masilia\IbexaAi\Ibexa\Content\EnabledLanguages;
 use Masilia\IbexaAiCraft\Site\ItemsCreator;
 use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Tests\Lib\Catalog\BlockCatalogFactoryTrait;
 use Masilia\IbexaAiCraft\Tests\Lib\Catalog\FakeContentType;
 use Masilia\IbexaAiCraft\Tests\Lib\Catalog\FakeFieldDefinition;
 use PHPUnit\Framework\TestCase;
+use Throwable;
 
 final class ItemsCreatorTest extends TestCase
 {
@@ -72,7 +73,7 @@ final class ItemsCreatorTest extends TestCase
         $repository->method('commit')->willReturnCallback(function (): void { ++$this->commits; });
         $repository->method('rollback')->willReturnCallback(function (): void { ++$this->rollbacks; });
 
-        return new ItemsCreator($repository, $writer ?? $this->createMock(ContentWriter::class), new EnabledLanguages($languages), $conventions);
+        return new ItemsCreator($repository, $writer ?? $this->createStub(ContentWriter::class), new EnabledLanguages($languages), $conventions);
     }
 
     public function testABlockTypeThatKeepsItsChildrenInAnotherFieldIsFilledThroughIt(): void
@@ -106,8 +107,6 @@ final class ItemsCreatorTest extends TestCase
     }
 
     /**
-     * @dataProvider problems
-     *
      * @param array<mixed> $items
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('problems')]
@@ -133,7 +132,7 @@ final class ItemsCreatorTest extends TestCase
         try {
             $creator->create(100, 'blocks', [['type' => 'hero_banner', 'fields' => ['title' => 'A']]]);
             self::fail('The failure should come out.');
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             self::assertSame('The content has no location.', $e->getMessage());
         }
 

@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace Masilia\IbexaAiCraft\Capability;
 
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
-use Masilia\IbexaAiCraft\Support\Conventions;
-use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Masilia\Contracts\IbexaAi\Content\ContentTypeSchemas;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaBlocks\ShownViews;
+use Masilia\IbexaAiCraft\Support\ConventionsSource;
+use Throwable;
 
 final class ItemTypesCapability extends AbstractCapability
 {
@@ -36,7 +36,7 @@ final class ItemTypesCapability extends AbstractCapability
     public function description(): string
     {
         return 'Lists the content types that are not blocks and that the design of the siteaccess has a card for, so that what is created with content.create shows in the grids and sliders. '
-            . 'Each comes with its fields and which are required. Create an item with content.create (or as part of propose_changes), under the folder where the site keeps that kind of content.';
+            .'Each comes with its fields and which are required. Create an item with content.create (or as part of propose_changes), under the folder where the site keeps that kind of content.';
     }
 
     public function inputSchema(): array
@@ -66,7 +66,7 @@ final class ItemTypesCapability extends AbstractCapability
             foreach ($this->types->loadContentTypes($this->types->loadContentTypeGroupByIdentifier($this->conventionsSource->conventions()->blockGroup)) as $type) {
                 $blocks[$type->identifier] = true;
             }
-        } catch (\Throwable) {
+        } catch (Throwable) {
             // No group of blocks: every type shown as a card counts.
         }
         $items = [];

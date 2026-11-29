@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAiCraft\Capability;
 
+use InvalidArgumentException;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
@@ -32,7 +33,7 @@ final class ThemeCreateCapability extends AbstractCapability
     public function description(): string
     {
         return 'Writes the files of a new theme (theme.yaml, layout.twig, the stylesheet and script sources) that builds on an existing theme and shows pages as it does. '
-            . 'It writes files of the project, so it is only available when the project allows it. The answer lists what is left to do by hand (declare the theme in a design, build the assets).';
+            .'It writes files of the project, so it is only available when the project allows it. The answer lists what is left to do by hand (declare the theme in a design, build the assets).';
     }
 
     public function inputSchema(): array
@@ -74,7 +75,7 @@ final class ThemeCreateCapability extends AbstractCapability
     {
         try {
             $created = $this->themes->create((string) $arguments['name'], (string) ($arguments['extends'] ?? 'standard'));
-        } catch (\InvalidArgumentException $e) {
+        } catch (InvalidArgumentException $e) {
             return CapabilityResult::error($e->getMessage());
         }
 

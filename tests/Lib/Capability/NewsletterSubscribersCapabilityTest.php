@@ -12,8 +12,8 @@ final class NewsletterSubscribersCapabilityTest extends TestCase
 {
     private function subscribers(): Subscribers
     {
-        return new class() implements Subscribers {
-            private const ROWS = [
+        return new class implements Subscribers {
+            private const array ROWS = [
                 ['email' => 'a@x.org', 'list' => 'imal', 'name' => null, 'confirmed' => true, 'active' => true, 'subscribed_at' => '2026-11-27T10:00:00+00:00'],
                 ['email' => 'b@x.org', 'list' => 'fossil', 'name' => 'B', 'confirmed' => true, 'active' => true, 'subscribed_at' => '2026-11-27T11:00:00+00:00'],
             ];

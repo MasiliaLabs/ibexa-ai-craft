@@ -8,7 +8,6 @@ use Ibexa\Contracts\Core\Repository\Repository;
 use Masilia\Contracts\IbexaAi\Os\Selftest\SelftestContext;
 use Masilia\Contracts\IbexaAi\Os\Selftest\SelftestScenario;
 use Masilia\Contracts\IbexaSites\SiteRegistry;
-use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Throwable;
 
@@ -46,7 +45,7 @@ final class CraftSelftestScenario implements SelftestScenario
         }
         $blocks = $page->getFieldDefinition($this->conventionsSource->conventions()->blocksField);
         $allowed = array_values((array) ($blocks?->getFieldSettings()['selectionContentTypes'] ?? []));
-        $pageFields = RequiredFields::for($page, 'Selftest ' . $context->stamp);
+        $pageFields = RequiredFields::for($page, 'Selftest '.$context->stamp);
         $blockType = $this->fillableBlock($allowed, $context->stamp);
         if ($blocks === null || $pageFields === null || $blockType === null) {
             $context->skip(sprintf('%s: the page needs a field "%s" and a block type with plain required fields', $this->name(), $this->conventionsSource->conventions()->blocksField));
@@ -80,8 +79,8 @@ final class CraftSelftestScenario implements SelftestScenario
         $context->step('the page lists three', 'relations.list', ['content_id' => $pageId], static fn (array $d): ?string => ($d['outgoing_total'] ?? 0) >= 3 ? null : 'a block was lost');
 
         $context->step('the page is described block by block', 'page.describe', ['content_id' => $pageId], static fn (array $d): ?string => count($d['blocks'] ?? []) === 3 ? null : 'expected 3 blocks', 'described');
-        $last = (int) (($context->answer('described')['blocks'][2]['content_id'] ?? 0));
-        $first = (int) (($context->answer('described')['blocks'][0]['content_id'] ?? 0));
+        $last = (int) ($context->answer('described')['blocks'][2]['content_id'] ?? 0);
+        $first = (int) ($context->answer('described')['blocks'][0]['content_id'] ?? 0);
         $context->step('the last block goes first', 'page.block.move', ['content_id' => $pageId, 'block_content_id' => $last, 'position' => 0]);
         $context->step('the page shows it first', 'page.describe', ['content_id' => $pageId], static fn (array $d): ?string => ($d['blocks'][0]['content_id'] ?? 0) === $last ? null : 'the order did not change');
         $context->step('a block that is not on the page is refused', 'page.block.move', ['content_id' => $pageId, 'block_content_id' => 1, 'position' => 0], null, null, true);
@@ -95,7 +94,7 @@ final class CraftSelftestScenario implements SelftestScenario
 
         // A whole site, under the throwaway location (its media folder goes under the media root: it is tracked too). No image
         // is made: the selftest does not call the image model.
-        $site = ['site_name' => 'Selftest ' . $context->stamp, 'domain' => 'selftest-' . $context->stamp . '.test', 'parent_location_id' => $context->parentLocationId, 'generate_images' => false, 'pages' => [['title' => 'About'], ['title' => 'Projects', 'children' => [['title' => 'One']]]]];
+        $site = ['site_name' => 'Selftest '.$context->stamp, 'domain' => 'selftest-'.$context->stamp.'.test', 'parent_location_id' => $context->parentLocationId, 'generate_images' => false, 'pages' => [['title' => 'About'], ['title' => 'Projects', 'children' => [['title' => 'One']]]]];
         $context->step('create a site with its pages', 'site.create_structure', $site, static fn (array $d): ?string => isset($d['site_id'], $d['media_folder_id']) && count($d['pages'] ?? []) === 2 && count($d['pages'][1]['children'] ?? []) === 1 ? null : 'the site or its pages are missing', 'site');
         foreach (['site_id', 'media_folder_id'] as $key) {
             if (($id = (int) ($context->answer('site')[$key] ?? 0)) > 0) {
@@ -109,7 +108,7 @@ final class CraftSelftestScenario implements SelftestScenario
         $context->step('a page of the second level is under its parent, under the home page', 'location.list', ['content_id' => (int) ($built['pages'][1]['children'][0]['content_id'] ?? 0)], static function (array $d) use ($home, $projects): ?string {
             $location = $d['locations'][0] ?? [];
 
-            return ($location['parent_location_id'] ?? 0) === $projects && str_contains((string) ($location['path'] ?? ''), '/' . $home . '/') ? null : 'the page "One" is not under "Projects" under the home page';
+            return ($location['parent_location_id'] ?? 0) === $projects && str_contains((string) ($location['path'] ?? ''), '/'.$home.'/') ? null : 'the page "One" is not under "Projects" under the home page';
         });
         $this->configure($context, $built);
         $context->step('a site in an unknown language is refused', 'site.create_structure', ['language' => 'xx'] + $site, null, null, true);
@@ -131,8 +130,8 @@ final class CraftSelftestScenario implements SelftestScenario
      */
     private function configure(SelftestContext $context, array $built): void
     {
-        $identifier = 'st_' . substr((string) preg_replace('/[^a-z0-9]/', '', strtolower($context->stamp)), 0, 20);
-        $host = 'selftest-' . strtolower((string) preg_replace('/[^a-z0-9]/i', '', $context->stamp)) . '.test';
+        $identifier = 'st_'.substr((string) preg_replace('/[^a-z0-9]/', '', strtolower($context->stamp)), 0, 20);
+        $host = 'selftest-'.strtolower((string) preg_replace('/[^a-z0-9]/i', '', $context->stamp)).'.test';
         $context->step('the options of a site are given', 'site.config.describe', [], static fn (array $d): ?string => ($d['options']['languages'] ?? []) !== [] && ($d['options']['designs'] ?? []) !== [] ? null : 'no language or no design', 'options');
         $options = $context->answer('options')['options'] ?? [];
         $language = (string) ($options['languages'][0] ?? '');
@@ -142,22 +141,22 @@ final class CraftSelftestScenario implements SelftestScenario
         }
         $site = [
             'identifier' => $identifier,
-            'name' => 'Selftest ' . $context->stamp,
+            'name' => 'Selftest '.$context->stamp,
             'root_location_id' => (int) ($built['home_page_location_id'] ?? 0),
             'layout_id' => (int) ($built['layout_id'] ?? 0),
             'design' => $design,
-            'siteaccesses' => [['name' => $identifier . '_a', 'languages' => [$language], 'host' => $host]],
+            'siteaccesses' => [['name' => $identifier.'_a', 'languages' => [$language], 'host' => $host]],
         ];
         $context->step('a design that does not exist is refused for a site', 'site.config.create', ['design' => 'no_such_design'] + $site, null, null, true);
-        $context->step('a host that is not a host is refused', 'site.config.create', ['siteaccesses' => [['name' => $identifier . '_a', 'languages' => [$language], 'host' => 'Not A Host']]] + $site, null, null, true);
+        $context->step('a host that is not a host is refused', 'site.config.create', ['siteaccesses' => [['name' => $identifier.'_a', 'languages' => [$language], 'host' => 'Not A Host']]] + $site, null, null, true);
         $context->step('a layout that is not a content is refused', 'site.config.create', ['layout_id' => 999999999] + $site, null, null, true);
         $this->configured = $identifier;
         $context->step('configure the site as a draft', 'site.config.create', $site, static fn (array $d): ?string => ($d['site']['status'] ?? '') === 'draft' && ($d['site']['layout_remote_id'] ?? '') !== '' ? null : 'not a draft, or no layout', 'configured');
         $context->step('the registry lists it', 'site.config.list', [], static fn (array $d): ?string => in_array($identifier, array_column($d['sites'] ?? [], 'identifier'), true) ? null : 'not listed');
         $context->step('it is described as it was made', 'site.config.describe', ['identifier' => $identifier], static fn (array $d): ?string => ($d['site']['siteaccesses'][0]['host'] ?? '') === $host ? null : 'the host is not the one given');
-        $context->step('a second site on the same address is refused', 'site.config.create', ['identifier' => $identifier . 'x', 'root_location_id' => (int) ($built['site_location_id'] ?? 0)] + $site, null, null, true);
-        $context->step('a change keeps what is not given', 'site.config.update', ['identifier' => $identifier, 'name' => 'Renamed ' . $context->stamp], static fn (array $d): ?string => ($d['site']['name'] ?? '') === 'Renamed ' . $context->stamp && ($d['site']['design'] ?? '') === $design ? null : 'the name did not change, or the design was lost');
-        $context->step('a draft cannot be the default siteaccess', 'site.config.default_siteaccess', ['siteaccess' => $identifier . '_a'], null, null, true);
+        $context->step('a second site on the same address is refused', 'site.config.create', ['identifier' => $identifier.'x', 'root_location_id' => (int) ($built['site_location_id'] ?? 0)] + $site, null, null, true);
+        $context->step('a change keeps what is not given', 'site.config.update', ['identifier' => $identifier, 'name' => 'Renamed '.$context->stamp], static fn (array $d): ?string => ($d['site']['name'] ?? '') === 'Renamed '.$context->stamp && ($d['site']['design'] ?? '') === $design ? null : 'the name did not change, or the design was lost');
+        $context->step('a draft cannot be the default siteaccess', 'site.config.default_siteaccess', ['siteaccess' => $identifier.'_a'], null, null, true);
         $context->step('its configuration is deleted', 'site.config.delete', ['identifier' => $identifier], static fn (array $d): ?string => ($d['identifier'] ?? '') === $identifier ? null : 'not deleted');
         $this->configured = null;
     }
@@ -199,7 +198,7 @@ final class CraftSelftestScenario implements SelftestScenario
             } catch (Throwable) {
                 continue;
             }
-            $fields = RequiredFields::for($type, 'Selftest ' . $stamp);
+            $fields = RequiredFields::for($type, 'Selftest '.$stamp);
             if ($fields !== null) {
                 return [$identifier, $fields];
             }

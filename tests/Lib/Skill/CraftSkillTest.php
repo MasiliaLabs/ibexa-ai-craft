@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAiCraft\Tests\Lib\Skill;
 
+use Masilia\Contracts\IbexaAi\Os\Skill;
 use Masilia\IbexaAiCraft\Skill\CraftSkill;
 use Masilia\IbexaAiCraft\Support\Conventions;
-use Masilia\Contracts\IbexaAi\Os\Skill;
 use PHPUnit\Framework\TestCase;
 
 final class CraftSkillTest extends TestCase

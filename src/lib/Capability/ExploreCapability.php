@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Masilia\IbexaAiCraft\Capability;
 
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
-use Masilia\IbexaAiCraft\Site\SiteExplorer;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAiCraft\Site\SiteExplorer;
 
 final class ExploreCapability extends AbstractCapability
 {
@@ -28,9 +28,9 @@ final class ExploreCapability extends AbstractCapability
     public function description(): string
     {
         return 'Without a siteaccess it only lists the front-office siteaccesses: ask the user which one they mean, never pick one. '
-            . 'With one (fuzzy match: a name with spaces or other casing matches) it returns the root location of the site, the site tree below it, '
-            . 'candidate parent locations for a page, the block types, and parentBlocksAllowedTypes: the only block types the blocks field of a page accepts. '
-            . 'Call it once per request that builds or changes pages.';
+            .'With one (fuzzy match: a name with spaces or other casing matches) it returns the root location of the site, the site tree below it, '
+            .'candidate parent locations for a page, the block types, and parentBlocksAllowedTypes: the only block types the blocks field of a page accepts. '
+            .'Call it once per request that builds or changes pages.';
     }
 
     public function inputSchema(): array
@@ -62,7 +62,7 @@ final class ExploreCapability extends AbstractCapability
             return CapabilityResult::error($result->errorMessage ?? 'Exploration failed');
         }
         if ($siteaccess === '') {
-            return CapabilityResult::ok('No siteaccess was given. Available siteaccesses: ' . implode(', ', $result->siteaccesses) . '. Ask the user which one they mean; do not pick one yourself.', $result->toArray());
+            return CapabilityResult::ok('No siteaccess was given. Available siteaccesses: '.implode(', ', $result->siteaccesses).'. Ask the user which one they mean; do not pick one yourself.', $result->toArray());
         }
         if (!$result->hasMatchedSiteaccess()) {
             return CapabilityResult::ok(sprintf('Siteaccess "%s" not found. Available siteaccesses: %s', $siteaccess, implode(', ', $result->siteaccesses)), $result->toArray());

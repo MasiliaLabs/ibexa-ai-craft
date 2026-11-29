@@ -30,7 +30,7 @@ final class SiteConfigDefaultSiteaccessCapability extends AbstractCapability
     public function description(): string
     {
         return 'Sets the default siteaccess of the platform: what is served for a host that no siteaccess knows. Choose among the front siteaccesses of the project and of the active sites (site.config.describe lists them); empty goes back to the YAML\'s. '
-            . 'The site that holds it can no longer be disabled or deleted.';
+            .'The site that holds it can no longer be disabled or deleted.';
     }
 
     public function inputSchema(): array

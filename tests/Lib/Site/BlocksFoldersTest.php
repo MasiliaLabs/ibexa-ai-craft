@@ -6,15 +6,10 @@ namespace Masilia\Tests\IbexaAiCraft\Lib\Site;
 
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
-use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException as ContractsNotFound;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
-use Ibexa\Contracts\Core\Repository\Values\Content\ContentCreateStruct;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
-use Ibexa\Contracts\Core\Repository\Values\Content\LocationCreateStruct;
-use Ibexa\Contracts\Core\Repository\Values\Content\VersionInfo;
-use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Masilia\IbexaAiCraft\Site\BlocksFolders;
 use Masilia\IbexaAiCraft\Support\BlocksFolder;
@@ -51,7 +46,7 @@ final class BlocksFoldersTest extends TestCase
         $contents->method('loadContentInfoByRemoteId')->willThrowException(new NotFoundException('content', 'x'));
         $childInfo = $this->info(9, 'by_hand', 'About Blocks', 90, 'folder');
         $child = new class($childInfo, $this->content('About Blocks')) extends \Ibexa\Core\Repository\Values\Content\Location {
-            public function __construct(ContentInfo $info, private Content $folderContent)
+            public function __construct(ContentInfo $info, private readonly Content $folderContent)
             {
                 parent::__construct(['id' => 90, 'contentInfo' => $info]);
             }

@@ -32,8 +32,8 @@ final class SiteConfigUpdateCapability extends AbstractCapability
     public function description(): string
     {
         return 'Changes a site of the registry. Give the identifier and only what changes; a list (siteaccesses, admin_siteaccesses) given replaces the whole list. '
-            . 'An empty string clears base, var_dir, layout_remote_id, session_cookie_domain and admin_siteaccess. '
-            . 'The status does not change here (site.config.set_status). A site that is served is changed at once.';
+            .'An empty string clears base, var_dir, layout_remote_id, session_cookie_domain and admin_siteaccess. '
+            .'The status does not change here (site.config.set_status). A site that is served is changed at once.';
     }
 
     public function inputSchema(): array

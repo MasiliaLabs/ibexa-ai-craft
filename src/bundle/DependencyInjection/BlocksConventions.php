@@ -15,7 +15,7 @@ use Masilia\IbexaAiCraft\Support\ConventionsSource;
  */
 final readonly class BlocksConventions implements ConventionsSource
 {
-    private const SHARED = ['page_type', 'blocks_field', 'items_field', 'items_field_by_type', 'block_group', 'content_groups', 'blocks_folder_suffix'];
+    private const array SHARED = ['page_type', 'blocks_field', 'items_field', 'items_field_by_type', 'block_group', 'content_groups', 'blocks_folder_suffix'];
 
     /**
      * @param array<string, mixed> $own The "conventions" node of this bundle

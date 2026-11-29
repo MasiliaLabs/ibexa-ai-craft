@@ -7,9 +7,9 @@ namespace Masilia\IbexaAiCraft\Catalog;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
+use Masilia\Contracts\IbexaAi\Content\ContentTypeSchemas;
 use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
-use Masilia\Contracts\IbexaAi\Content\ContentTypeSchemas;
 use Psr\Cache\CacheItemPoolInterface;
 
 /**
@@ -22,8 +22,8 @@ use Psr\Cache\CacheItemPoolInterface;
  */
 final class ContentCatalog
 {
-    private const CACHE_KEY = 'masilia_ai_craft.content_catalog.schemas.v1';
-    private const CACHE_TTL = 3600;
+    private const string CACHE_KEY = 'masilia_ai_craft.content_catalog.schemas.v1';
+    private const int CACHE_TTL = 3600;
 
     /**
      * Request-scoped memoization.
@@ -61,7 +61,7 @@ final class ContentCatalog
             return $this->memo;
         }
 
-        $item = $this->cache->getItem(self::CACHE_KEY . '.' . md5(implode('|', $this->conventionsSource->conventions()->contentGroups)));
+        $item = $this->cache->getItem(self::CACHE_KEY.'.'.md5(implode('|', $this->conventionsSource->conventions()->contentGroups)));
         if ($item->isHit()) {
             return $this->memo = $item->get();
         }

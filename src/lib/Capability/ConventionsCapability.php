@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Masilia\IbexaAiCraft\Capability;
 
 use Ibexa\Contracts\Core\Repository\Repository;
-use Masilia\Contracts\IbexaAi\Site\SiteLocations;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
-use Masilia\IbexaAiCraft\Mining\ConventionMiner;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\Contracts\IbexaAi\Site\SiteLocations;
+use Masilia\IbexaAiCraft\Mining\ConventionMiner;
 use Throwable;
 
 final class ConventionsCapability extends AbstractCapability
@@ -34,9 +34,9 @@ final class ConventionsCapability extends AbstractCapability
     public function description(): string
     {
         return 'Reads the pages already on a site (the latest ones) and reports the pattern: how many blocks a page has, which block types are used and on what share of the pages, '
-            . 'which block usually comes first and last, the common sequences and transitions, how many child items a block has, and for each block type how often each field is filled. '
-            . 'Call it before you build a page, and build the new page the way the site\'s pages are built (same kinds of blocks, same order, same care in the fields), unless the user asks otherwise. '
-            . 'Give siteaccess, or location_id of a section of the site. accepted_but_unused lists block types the page accepts that the sample never uses.';
+            .'which block usually comes first and last, the common sequences and transitions, how many child items a block has, and for each block type how often each field is filled. '
+            .'Call it before you build a page, and build the new page the way the site\'s pages are built (same kinds of blocks, same order, same care in the fields), unless the user asks otherwise. '
+            .'Give siteaccess, or location_id of a section of the site. accepted_but_unused lists block types the page accepts that the sample never uses.';
     }
 
     public function inputSchema(): array
