@@ -62,7 +62,7 @@ final readonly class SiteConfigs
             return str_starts_with($value, '$');
         }
 
-        return is_array($value) && array_filter($value, static fn (mixed $v): bool => self::hasReference($v)) !== [];
+        return is_array($value) && array_filter($value, self::hasReference(...)) !== [];
     }
 
     /**
@@ -85,16 +85,16 @@ final readonly class SiteConfigs
         return new Site(
             trim((string) ($arguments['identifier'] ?? $current?->identifier)),
             $has('name') ? trim((string) $arguments['name']) : (string) $current?->name,
-            $current !== null ? $current->status : SiteStatus::Draft,
+            $current->status ?? SiteStatus::Draft,
             $has('root_location_id') ? (int) $arguments['root_location_id'] : (int) $current?->rootLocationId,
             $has('design') ? trim((string) $arguments['design']) : (string) $current?->design,
-            $this->siteaccessList($arguments, 'siteaccesses', $current !== null ? $current->siteaccesses : []),
+            $this->siteaccessList($arguments, 'siteaccesses', $current->siteaccesses ?? []),
             $text('base', $current?->base),
             $text('session_cookie_domain', $current?->sessionCookieDomain),
             $text('admin_siteaccess', $current?->adminSiteaccess),
             $text('var_dir', $current?->varDir),
             $layout,
-            $this->siteaccessList($arguments, 'admin_siteaccesses', $current !== null ? $current->adminSiteaccesses : []),
+            $this->siteaccessList($arguments, 'admin_siteaccesses', $current->adminSiteaccesses ?? []),
         );
     }
 
@@ -175,7 +175,7 @@ final readonly class SiteConfigs
     public function rows(Site $site): array
     {
         $shown = static fn (array $list): string => implode('; ', array_map(
-            static fn (SiteAccessDefinition $s): string => sprintf('%s (%s) on %s%s', $s->name, implode(' → ', $s->languages), $s->host, $s->uriPrefix === null ? '' : '/' . $s->uriPrefix),
+            static fn (SiteAccessDefinition $s): string => sprintf('%s (%s) on %s%s', $s->name, implode(' → ', $s->languages), $s->host, $s->uriPrefix === null ? '' : '/'.$s->uriPrefix),
             $list,
         ));
         $rows = [

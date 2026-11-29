@@ -35,7 +35,7 @@ final class SiteConfigDescribeCapability extends AbstractCapability
     public function description(): string
     {
         return 'Gives the options for site.config.create and update: the language codes Ibexa has, the designs the project declares, the groups a site can take its settings from, the admin siteaccesses of the YAML, and the siteaccesses that can be the default. '
-            . 'With an identifier it also gives that site as it is. Use it before creating a site, to choose among what exists.';
+            .'With an identifier it also gives that site as it is. Use it before creating a site, to choose among what exists.';
     }
 
     public function inputSchema(): array

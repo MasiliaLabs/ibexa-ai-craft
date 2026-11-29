@@ -37,7 +37,7 @@ final class RequiredFields
     {
         return match ($field->fieldTypeIdentifier) {
             'ibexa_string', 'ibexa_text' => $text,
-            'ibexa_richtext' => '<p>' . $text . '</p>',
+            'ibexa_richtext' => '<p>'.$text.'</p>',
             'ibexa_integer' => 1,
             'ibexa_boolean' => true,
             default => null,

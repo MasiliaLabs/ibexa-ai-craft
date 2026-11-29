@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAiCraft\Capability;
 
-use Masilia\IbexaAiCraft\Site\SiteBuilder;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAiCraft\Site\SiteBuilder;
 
 final class CreateStructureCapability extends AbstractCapability
 {
@@ -29,9 +29,9 @@ final class CreateStructureCapability extends AbstractCapability
     public function description(): string
     {
         return 'Creates the site container, the layout, the home page, the media folders and the pages (a tree of {title, description, children}, '
-            . sprintf('%d pages and %d levels at most) below the home page, all or nothing, then generates the favicon of the site. ', SiteBuilder::MAX_PAGES, SiteBuilder::MAX_DEPTH)
-            . 'Use it for a new site only; to add to an existing site use content.create and site.add_blocks. '
-            . 'The answer has site_id, home_page_id, home_page_location_id, media_folder_id and pages.';
+            .sprintf('%d pages and %d levels at most) below the home page, all or nothing, then generates the favicon of the site. ', SiteBuilder::MAX_PAGES, SiteBuilder::MAX_DEPTH)
+            .'Use it for a new site only; to add to an existing site use content.create and site.add_blocks. '
+            .'The answer has site_id, home_page_id, home_page_location_id, media_folder_id and pages.';
     }
 
     public function inputSchema(): array

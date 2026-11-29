@@ -12,7 +12,7 @@ final class PagePatterns
 {
     /**
      * @param list<array{title?: string, blocks: list<array{type: string, children?: int, filled?: array<string, bool>}>}> $pages
-     *        One entry per page, its blocks in order; "filled" says which fields of the block have a value
+     *                                                                                                                            One entry per page, its blocks in order; "filled" says which fields of the block have a value
      *
      * @return array{
      *     pages: int,
@@ -47,7 +47,7 @@ final class PagePatterns
             $first[$types[0]] = ($first[$types[0]] ?? 0) + 1;
             $last[$types[array_key_last($types)]] = ($last[$types[array_key_last($types)]] ?? 0) + 1;
             $sequenceKey = implode('>', $types);
-            $sequences[$sequenceKey] = ($sequences[$sequenceKey] ?? ['blocks' => $types, 'pages' => 0]);
+            $sequences[$sequenceKey] ??= ['blocks' => $types, 'pages' => 0];
             ++$sequences[$sequenceKey]['pages'];
 
             foreach (array_unique($types) as $type) {
@@ -64,8 +64,8 @@ final class PagePatterns
                     $filled[$type][$field]['filled'] = ($filled[$type][$field]['filled'] ?? 0) + ($isFilled ? 1 : 0);
                 }
                 if ($index > 0) {
-                    $key = $types[$index - 1] . '>' . $type;
-                    $transitions[$key] = ($transitions[$key] ?? ['from' => $types[$index - 1], 'to' => $type, 'count' => 0]);
+                    $key = $types[$index - 1].'>'.$type;
+                    $transitions[$key] ??= ['from' => $types[$index - 1], 'to' => $type, 'count' => 0];
                     ++$transitions[$key]['count'];
                 }
             }
@@ -97,12 +97,12 @@ final class PagePatterns
         usort($transitions, static function (array $a, array $b): int {
             $byCount = $b['count'] <=> $a['count'];
 
-            return $byCount !== 0 ? $byCount : strcmp($a['from'] . $a['to'], $b['from'] . $b['to']);
+            return $byCount !== 0 ? $byCount : strcmp($a['from'].$a['to'], $b['from'].$b['to']);
         });
         usort($sequences, static function (array $a, array $b): int {
             $byPages = $b['pages'] <=> $a['pages'];
 
-            return $byPages !== 0 ? $byPages : strcmp(implode($a['blocks']), implode($b['blocks']));
+            return $byPages !== 0 ? $byPages : strcmp(implode('', $a['blocks']), implode('', $b['blocks']));
         });
 
         return [

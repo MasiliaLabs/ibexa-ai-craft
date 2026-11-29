@@ -6,12 +6,11 @@ namespace Masilia\IbexaAiCraft\Capability;
 
 use Ibexa\Contracts\Core\Repository\Repository;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
-use Masilia\IbexaAiCraft\Site\ItemsCreator;
-use Masilia\IbexaAiCraft\Support\Conventions;
-use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAiCraft\Site\ItemsCreator;
+use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Throwable;
 
 final class AddBlocksCapability extends AbstractCapability
@@ -37,9 +36,9 @@ final class AddBlocksCapability extends AbstractCapability
     {
         return sprintf(
             'Creates every item in one go and lists them in the relation-list field of the content (link_field, "%s" for a page: its blocks; "%s" for a block: its cards or rows), '
-            . 'keeping what the field already lists. An item is {type, fields, items?}: "items" are the child items of that block, created and linked too, so a whole page is one call. '
-            . 'type must be one the field accepts (site.explore gives parentBlocksAllowedTypes and the block types with their fields). If one item fails none is kept. '
-            . 'The answer has item_ids (the blocks, in order) and children (the items created under each block).',
+            .'keeping what the field already lists. An item is {type, fields, items?}: "items" are the child items of that block, created and linked too, so a whole page is one call. '
+            .'type must be one the field accepts (site.explore gives parentBlocksAllowedTypes and the block types with their fields). If one item fails none is kept. '
+            .'The answer has item_ids (the blocks, in order) and children (the items created under each block).',
             $this->conventionsSource->conventions()->blocksField,
             $this->conventionsSource->conventions()->itemsField,
         );
@@ -111,7 +110,7 @@ final class AddBlocksCapability extends AbstractCapability
         $blocks = array_map(static function (array $item): string {
             $children = isset($item['items']) ? count((array) $item['items']) : 0;
 
-            return $item['type'] . ($children > 0 ? sprintf(' (%d items)', $children) : '');
+            return $item['type'].($children > 0 ? sprintf(' (%d items)', $children) : '');
         }, array_values((array) $arguments['items']));
 
         return new Preview(

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAiCraft\Capability;
 
-use Masilia\IbexaAiCraft\Support\Conventions;
-use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
+use Masilia\IbexaAiCraft\Support\ConventionsSource;
+use RuntimeException;
 
 final class PageBlockRemoveCapability extends AbstractCapability
 {
@@ -37,7 +37,7 @@ final class PageBlockRemoveCapability extends AbstractCapability
     {
         return sprintf(
             'Removes the block from the "%s" field of the page, so that the page no longer shows it, and publishes a new version of the page. The block content is not deleted: '
-            . 'trash it too with content.trash (in one propose_changes) if it is not used anywhere else.',
+            .'trash it too with content.trash (in one propose_changes) if it is not used anywhere else.',
             $this->conventionsSource->conventions()->blocksField,
         );
     }
@@ -69,7 +69,7 @@ final class PageBlockRemoveCapability extends AbstractCapability
     {
         try {
             $this->remaining($arguments);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             return $e->getMessage();
         }
 
@@ -102,7 +102,7 @@ final class PageBlockRemoveCapability extends AbstractCapability
         $ids = $this->blocks->ids((int) $arguments['content_id']);
         $block = (int) $arguments['block_content_id'];
         if (!in_array($block, $ids, true)) {
-            throw new \RuntimeException(sprintf('The block %d is not on this page: see page.describe.', $block));
+            throw new RuntimeException(sprintf('The block %d is not on this page: see page.describe.', $block));
         }
 
         return array_values(array_filter($ids, static fn (int $id): bool => $id !== $block));

@@ -73,17 +73,17 @@ final class MineConventionsCommand extends Command
             array_map(static fn (array $b): array => [
                 $b['type'],
                 $b['uses'],
-                (int) round($b['share'] * 100) . '%',
+                (int) round($b['share'] * 100).'%',
                 $b['avg_children'] ?? '',
                 implode(', ', array_map(static fn (int|string $f, float $r): string => sprintf('%s %d%%', $f, (int) round($r * 100)), array_keys($b['fields']), $b['fields'])),
             ], $result['block_types']),
         );
-        $io->writeln('First block: ' . implode(', ', array_map(static fn (array $f): string => sprintf('%s (%d%%)', $f['type'], (int) round($f['share'] * 100)), $result['first_block'])));
-        $io->writeln('Last block:  ' . implode(', ', array_map(static fn (array $f): string => sprintf('%s (%d%%)', $f['type'], (int) round($f['share'] * 100)), $result['last_block'])));
+        $io->writeln('First block: '.implode(', ', array_map(static fn (array $f): string => sprintf('%s (%d%%)', $f['type'], (int) round($f['share'] * 100)), $result['first_block'])));
+        $io->writeln('Last block:  '.implode(', ', array_map(static fn (array $f): string => sprintf('%s (%d%%)', $f['type'], (int) round($f['share'] * 100)), $result['last_block'])));
         $io->section('Common sequences');
         $io->listing(array_map(static fn (array $s): string => sprintf('%d page(s): %s', $s['pages'], implode(' > ', $s['blocks'])), $result['sequences']));
         if ($result['accepted_but_unused'] !== []) {
-            $io->writeln('Accepted by the page but not used in the sample: ' . implode(', ', $result['accepted_but_unused']));
+            $io->writeln('Accepted by the page but not used in the sample: '.implode(', ', $result['accepted_but_unused']));
         }
 
         return Command::SUCCESS;

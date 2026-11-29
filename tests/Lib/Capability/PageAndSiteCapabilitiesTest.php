@@ -5,13 +5,20 @@ declare(strict_types=1);
 namespace Masilia\IbexaAiCraft\Tests\Lib\Capability;
 
 use Ibexa\Contracts\Core\Repository\ContentService;
-use Ibexa\Core\FieldType\RelationList\Value as RelationListValue;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentTypeGroup;
+use Ibexa\Core\FieldType\RelationList\Value as RelationListValue;
+use Masilia\Contracts\IbexaAi\Content\ContentTypeSchemas;
+use Masilia\Contracts\IbexaAi\Content\ContentWriter;
+use Masilia\Contracts\IbexaAi\Content\Languages;
+use Masilia\Contracts\IbexaBlocks\ShownBlocks;
+use Masilia\Contracts\IbexaBlocks\ShownViews;
+use Masilia\Contracts\IbexaBlocks\Subscribers;
+use Masilia\Contracts\IbexaBlocks\Themes;
 use Masilia\IbexaAiCraft\Capability\ItemTypesCapability;
 use Masilia\IbexaAiCraft\Capability\NewsletterSubscribersCapability;
 use Masilia\IbexaAiCraft\Capability\PageBlockMoveCapability;
@@ -21,14 +28,8 @@ use Masilia\IbexaAiCraft\Capability\PageDescribeCapability;
 use Masilia\IbexaAiCraft\Capability\ThemeCheckCapability;
 use Masilia\IbexaAiCraft\Capability\ThemeCreateCapability;
 use Masilia\IbexaAiCraft\Support\Conventions;
-use Masilia\Contracts\IbexaAi\Content\ContentTypeSchemas;
-use Masilia\Contracts\IbexaAi\Content\ContentWriter;
-use Masilia\Contracts\IbexaAi\Content\Languages;
-use Masilia\Contracts\IbexaBlocks\ShownBlocks;
-use Masilia\Contracts\IbexaBlocks\ShownViews;
-use Masilia\Contracts\IbexaBlocks\Subscribers;
-use Masilia\Contracts\IbexaBlocks\Themes;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 /** The pages, themes, lists and items of the sites: what each capability reads and writes, with the conventions of the project. */
 final class PageAndSiteCapabilitiesTest extends TestCase
@@ -50,7 +51,7 @@ final class PageAndSiteCapabilitiesTest extends TestCase
     {
         $page = $this->content(1, 'page', 'Home', ['blocks' => [10, 11, 12]]);
         $contents = [1 => $page, 10 => $this->content(10, 'hero_banner', 'Hero', []), 11 => $this->content(11, 'info_cards', 'Cards', ['items' => [100, 101]]), 12 => $this->content(12, 'cta', 'Call', [])];
-        $this->contents->method('loadContent')->willReturnCallback(static fn (int $id): Content => $contents[$id] ?? throw new \RuntimeException('no content'));
+        $this->contents->method('loadContent')->willReturnCallback(static fn (int $id): Content => $contents[$id] ?? throw new RuntimeException('no content'));
         $info = $this->createMock(ContentInfo::class);
         $info->method('__get')->willReturn('Home');
         $this->contents->method('loadContentInfo')->willReturn($info);
@@ -167,8 +168,8 @@ final class PageAndSiteCapabilitiesTest extends TestCase
 
     public function testTheItemsASiteListsAreItsCardsThatAreNotBlocks(): void
     {
-        $group = $this->createMock(ContentTypeGroup::class);
-        $block = $this->createMock(ContentType::class);
+        $group = $this->createStub(ContentTypeGroup::class);
+        $block = $this->createStub(ContentType::class);
         $block->identifier = 'hero_banner';
         $types = $this->createMock(ContentTypeService::class);
         $types->method('loadContentTypeGroupByIdentifier')->willReturn($group);

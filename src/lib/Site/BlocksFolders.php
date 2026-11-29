@@ -7,7 +7,6 @@ namespace Masilia\IbexaAiCraft\Site;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Masilia\IbexaAiCraft\Support\BlocksFolder;
-use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use RuntimeException;
 
@@ -18,7 +17,7 @@ use RuntimeException;
 final readonly class BlocksFolders
 {
     /** The field of a folder that holds its name. */
-    private const FOLDER_NAME = 'name';
+    private const string FOLDER_NAME = 'name';
 
     public function __construct(
         private Repository $repository,

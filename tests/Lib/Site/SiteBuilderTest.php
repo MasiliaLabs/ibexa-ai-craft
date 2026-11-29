@@ -14,14 +14,15 @@ use Ibexa\Core\Base\Exceptions\NotFoundException;
 use Ibexa\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinitionCollection;
-use Masilia\IbexaAiCraft\Site\SiteBuilder;
-use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaAi\Content\PublishedContent;
 use Masilia\Contracts\IbexaAi\Image\ImageGenerator;
+use Masilia\IbexaAiCraft\Site\SiteBuilder;
+use Masilia\IbexaAiCraft\Support\Conventions;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
+use RuntimeException;
 
 final class SiteBuilderTest extends TestCase
 {
@@ -33,11 +34,11 @@ final class SiteBuilderTest extends TestCase
     private array $transaction = [];
     private int $nextId = 100;
 
-    private const ARGUMENTS = ['site_name' => 'Solar Atlas', 'domain' => 'solaratlas.org', 'pages' => [['title' => 'About'], ['title' => 'Projects', 'children' => [['title' => 'Morocco']]]]];
+    private const array ARGUMENTS = ['site_name' => 'Solar Atlas', 'domain' => 'solaratlas.org', 'pages' => [['title' => 'About'], ['title' => 'Projects', 'children' => [['title' => 'Morocco']]]]];
 
     /**
-     * @param array<string, array<string, bool>>|null $types   Type => field => required (default: the Masilia types)
-     * @param list<string>                            $failOn  Types whose creation fails
+     * @param array<string, array<string, bool>>|null $types  Type => field => required (default: the Masilia types)
+     * @param list<string>                            $failOn Types whose creation fails
      */
     private function builder(?array $types = null, ?Conventions $conventions = null, bool $images = true, array $failOn = [], ?int $media = 43): SiteBuilder
     {
@@ -63,7 +64,7 @@ final class SiteBuilderTest extends TestCase
         $writer = $this->createMock(ContentWriter::class);
         $writer->method('create')->willReturnCallback(function (string $type, array $parents, array $fields, string $language) use ($failOn): PublishedContent {
             if (in_array($type, $failOn, true)) {
-                throw new \RuntimeException(sprintf('The %s could not be published.', $type));
+                throw new RuntimeException(sprintf('The %s could not be published.', $type));
             }
             $this->created[] = [$type, $parents[0], $fields, $language];
             $id = $this->nextId++;
@@ -182,7 +183,7 @@ final class SiteBuilderTest extends TestCase
         try {
             $builder->build(self::ARGUMENTS);
             self::fail('the build should fail');
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             self::assertSame('The page could not be published.', $e->getMessage());
         }
 

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Masilia\IbexaAiCraft\Tests\Lib\Capability;
 
 use Ibexa\Contracts\Core\Repository\ContentService;
-use Ibexa\Core\Base\Exceptions\NotFoundException as RepositoryNotFound;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
+use Ibexa\Core\Base\Exceptions\NotFoundException as RepositoryNotFound;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaSites\Site;
 use Masilia\Contracts\IbexaSites\SiteInvalid;

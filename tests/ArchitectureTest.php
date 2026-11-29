@@ -15,10 +15,10 @@ use RecursiveIteratorIterator;
  */
 final class ArchitectureTest extends TestCase
 {
-    private const SRC = __DIR__ . '/../src';
+    private const string SRC = __DIR__.'/../src';
 
     /** What it still takes from the inside of the OS, file by file: nothing, and it stays so. */
-    private const STILL_INTERNAL = [];
+    private const array STILL_INTERNAL = [];
 
     public function testCraftTakesFromTheOsOnlyItsContractsAndWhatTheListStillAllows(): void
     {
@@ -69,20 +69,20 @@ final class ArchitectureTest extends TestCase
     }
 
     /** What a bundle may hold: the integration, nothing else. */
-    private const BUNDLE_MAY_HOLD = ['Command', 'DependencyInjection', 'Resources', 'MasiliaIbexaAiCraftBundle.php'];
+    private const array BUNDLE_MAY_HOLD = ['Command', 'DependencyInjection', 'Resources', 'MasiliaIbexaAiCraftBundle.php'];
 
     public function testTheBundleHoldsTheSymfonyIntegrationOnly(): void
     {
-        $found = array_values(array_diff(scandir(self::SRC . '/bundle') ?: [], ['.', '..']));
+        $found = array_values(array_diff(scandir(self::SRC.'/bundle') ?: [], ['.', '..']));
 
         self::assertSame([], array_values(array_diff($found, self::BUNDLE_MAY_HOLD)), 'The bundle holds what is not integration: it belongs in src/lib.');
     }
 
     public function testTheLibKnowsNeitherTheBundleNorTheWiringOfSymfony(): void
     {
-        $forbidden = ['Masilia\\Bundle\\', 'Symfony\\Component\\HttpKernel\\', 'Symfony\\Bundle\\', 'Symfony\\Component\\Config\\', 'Symfony\\Component\\DependencyInjection\\ContainerBuilder', 'Symfony\\Component\\DependencyInjection\\Extension\\', 'Symfony\\Component\\DependencyInjection\\Compiler\\', 'Symfony\\Component\\HttpFoundation\\'];
+        $forbidden = ['Masilia\\Bundle\\', 'Symfony\\Component\\HttpKernel\\', 'Symfony\\Bundle\\', 'Symfony\\Component\\Config\\', \Symfony\Component\DependencyInjection\ContainerBuilder::class, 'Symfony\\Component\\DependencyInjection\\Extension\\', 'Symfony\\Component\\DependencyInjection\\Compiler\\', 'Symfony\\Component\\HttpFoundation\\'];
         $wrong = [];
-        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(self::SRC . '/lib', FilesystemIterator::SKIP_DOTS)) as $file) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(self::SRC.'/lib', FilesystemIterator::SKIP_DOTS)) as $file) {
             if ($file->getExtension() !== 'php') {
                 continue;
             }

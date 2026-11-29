@@ -7,11 +7,11 @@ namespace Masilia\IbexaAiCraft\Site;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
-use Masilia\IbexaAiCraft\Support\Conventions;
-use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaAi\Image\ImageGenerator;
+use Masilia\IbexaAiCraft\Support\Conventions;
+use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Throwable;
@@ -27,19 +27,19 @@ use Throwable;
  */
 final readonly class SiteBuilder
 {
-    public const MAX_PAGES = 50;
-    public const MAX_DEPTH = 3;
+    public const int MAX_PAGES = 50;
+    public const int MAX_DEPTH = 3;
 
     /** What each content of the skeleton is given, besides the blocks field of the pages. */
-    private const SITE_FIELDS = ['title', 'domain', 'description'];
-    private const LAYOUT_FIELDS = ['bo_title'];
+    private const array SITE_FIELDS = ['title', 'domain', 'description'];
+    private const array LAYOUT_FIELDS = ['bo_title'];
     /** A layout of the Masilia socle asks for a logo text: it is given the name of the site (HTML, as a rich text field takes it). */
-    private const LAYOUT_LOGO_FIELD = 'logo_text';
-    private const PAGE_FIELDS = ['title', 'description'];
-    private const HOME_FIELDS = ['title'];
-    private const FOLDER_FIELDS = ['name'];
-    private const FAVICON_FIELD = 'favicon';
-    private const MEDIA_FOLDERS = ['Images', 'Files', 'Multimedia'];
+    private const string LAYOUT_LOGO_FIELD = 'logo_text';
+    private const array PAGE_FIELDS = ['title', 'description'];
+    private const array HOME_FIELDS = ['title'];
+    private const array FOLDER_FIELDS = ['name'];
+    private const string FAVICON_FIELD = 'favicon';
+    private const array MEDIA_FOLDERS = ['Images', 'Files', 'Multimedia'];
 
     public function __construct(
         private Repository $repository,
@@ -88,7 +88,7 @@ final readonly class SiteBuilder
 
         foreach (['the site' => $this->siteParent($arguments), 'the media' => $this->mediaRoot($arguments)] as $what => $locationId) {
             if ($locationId === null || $this->location($locationId) === null) {
-                return sprintf('There is no location to put %s under (%s).', $what, $locationId === null ? 'none is configured' : 'location ' . $locationId . ' does not exist');
+                return sprintf('There is no location to put %s under (%s).', $what, $locationId === null ? 'none is configured' : 'location '.$locationId.' does not exist');
             }
         }
 
@@ -115,7 +115,7 @@ final readonly class SiteBuilder
             ], $language);
             $layoutFields = ['bo_title' => sprintf('%s Layout Configuration', $name)];
             if (in_array(self::LAYOUT_LOGO_FIELD, $this->layoutFields(), true)) {
-                $layoutFields[self::LAYOUT_LOGO_FIELD] = '<p>' . htmlspecialchars($name, ENT_QUOTES | ENT_XML1) . '</p>';
+                $layoutFields[self::LAYOUT_LOGO_FIELD] = '<p>'.htmlspecialchars($name, ENT_QUOTES | ENT_XML1).'</p>';
             }
             [$layout] = $this->create($this->conventionsSource->conventions()->layoutType, $siteLocation, $layoutFields, $language);
             [$home, $homeLocation] = $this->create($this->conventionsSource->conventions()->homePageType, $siteLocation, ['title' => 'Home', $blocks => []], $language);

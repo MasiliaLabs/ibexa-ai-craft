@@ -10,6 +10,7 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaSites\SiteRegistry;
 use Masilia\Contracts\IbexaSites\SiteSettings;
 use Masilia\IbexaAiCraft\Site\SiteConfigs;
+use stdClass;
 
 final class SiteConfigListCapability extends AbstractCapability
 {
@@ -30,12 +31,12 @@ final class SiteConfigListCapability extends AbstractCapability
     public function description(): string
     {
         return 'Lists the sites of the registry: status (draft, active, disabled), root location, design, siteaccesses with their languages, host and prefix, admin siteaccesses. '
-            . 'The sites declared in the project\'s YAML are not in it. The answer also has default_siteaccess (null: the YAML\'s).';
+            .'The sites declared in the project\'s YAML are not in it. The answer also has default_siteaccess (null: the YAML\'s).';
     }
 
     public function inputSchema(): array
     {
-        return ['type' => 'object', 'properties' => new \stdClass()];
+        return ['type' => 'object', 'properties' => new stdClass()];
     }
 
     public function risk(): Risk

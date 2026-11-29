@@ -7,17 +7,17 @@ namespace Masilia\IbexaAiCraft\Catalog;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
+use Masilia\Contracts\IbexaAi\Content\ContentTypeSchemas;
 use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
-use Masilia\Contracts\IbexaAi\Content\ContentTypeSchemas;
 use Psr\Cache\CacheItemPoolInterface;
 
 final class BlockCatalog
 {
-    private const MATRIX = 'ibexa_matrix';
-    private const RELATION_LIST = 'ibexa_object_relation_list';
-    private const CACHE_KEY = 'masilia_ai_craft.block_catalog.available_blocks.v1';
-    private const CACHE_TTL = 3600; // 1 hour; invalidated by AI cache warmer too
+    private const string MATRIX = 'ibexa_matrix';
+    private const string RELATION_LIST = 'ibexa_object_relation_list';
+    private const string CACHE_KEY = 'masilia_ai_craft.block_catalog.available_blocks.v1';
+    private const int CACHE_TTL = 3600; // 1 hour; invalidated by AI cache warmer too
 
     /**
      * Request-scoped memoization on top of the PSR-6 pool.
@@ -56,7 +56,7 @@ final class BlockCatalog
             return $this->memo;
         }
 
-        $item = $this->cache->getItem(self::CACHE_KEY . '.' . md5($this->conventionsSource->conventions()->blockGroup));
+        $item = $this->cache->getItem(self::CACHE_KEY.'.'.md5($this->conventionsSource->conventions()->blockGroup));
         if ($item->isHit()) {
             return $this->memo = $item->get();
         }
@@ -127,7 +127,7 @@ final class BlockCatalog
         foreach ($fields as $fieldId => $fieldInfo) {
             $typeStr = (string) ($fieldInfo['type'] ?? '');
             $suffix = $this->fieldSuffix($fieldInfo);
-            $parts[] = $fieldId . ':' . $typeStr . $suffix;
+            $parts[] = $fieldId.':'.$typeStr.$suffix;
         }
 
         return implode(', ', $parts);
@@ -143,11 +143,11 @@ final class BlockCatalog
         if ($type === self::MATRIX && is_array($columns) && $columns !== []) {
             $cols = array_column($columns, 'identifier');
 
-            return '[' . implode(',', $cols) . ']';
+            return '['.implode(',', $cols).']';
         }
         $allowedTypes = $fieldInfo['allowedTypes'] ?? null;
         if ($type === self::RELATION_LIST && is_array($allowedTypes) && $allowedTypes !== []) {
-            return '<' . implode('|', $allowedTypes) . '>';
+            return '<'.implode('|', $allowedTypes).'>';
         }
 
         return '';
@@ -160,11 +160,12 @@ final class BlockCatalog
     {
         try {
             $group = $this->contentTypeService->loadContentTypeGroupByIdentifier($this->conventionsSource->conventions()->blockGroup);
-        } catch (NotFoundException $e) {
+        } catch (NotFoundException) {
             return [];
         }
 
         $types = $this->contentTypeService->loadContentTypes($group);
+
         return is_array($types) ? array_values($types) : iterator_to_array($types, false);
     }
 }

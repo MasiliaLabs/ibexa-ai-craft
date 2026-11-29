@@ -9,10 +9,9 @@ use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\Core\FieldType\RelationList\Value as RelationListValue;
-use Masilia\IbexaAiCraft\Support\Conventions;
-use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
+use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use RuntimeException;
 use Throwable;
 
@@ -25,11 +24,11 @@ use Throwable;
  */
 final readonly class ItemsCreator
 {
-    public const MAX_ITEMS = 40;
-    private const MAX_DEPTH = 3;
-    private const RELATION_LIST = 'ibexa_object_relation_list';
+    public const int MAX_ITEMS = 40;
+    private const int MAX_DEPTH = 3;
+    private const string RELATION_LIST = 'ibexa_object_relation_list';
     /** The field of a folder that holds its name. */
-    private const FOLDER_NAME = 'name';
+    private const string FOLDER_NAME = 'name';
 
     public function __construct(
         private Repository $repository,
@@ -145,8 +144,8 @@ final readonly class ItemsCreator
     }
 
     /**
-     * @param array<mixed>                 $items    As the model gave them: {@see itemsProblem()} has checked them
-     * @param array<int, list<int>>        $children Filled with the items created under each item
+     * @param array<mixed>          $items    As the model gave them: {@see itemsProblem()} has checked them
+     * @param array<int, list<int>> $children Filled with the items created under each item
      *
      * @return list<int>
      */
@@ -158,7 +157,7 @@ final readonly class ItemsCreator
 
         $folder = $this->holdsPageBlocks($info->getContentType()->identifier, $linkField)
             ? (new BlocksFolders($this->repository, $this->conventionsSource))->ensure($contentId, $lang)
-            : $this->folderUnder($this->mainLocationOf($info), trim($info->name . ' items'), $lang);
+            : $this->folderUnder($this->mainLocationOf($info), trim($info->name.' items'), $lang);
 
         $ids = [];
         foreach ($items as $item) {
@@ -216,7 +215,7 @@ final readonly class ItemsCreator
         $contents = $this->repository->getContentService();
         $info = $contents->loadContentInfo($contentId);
         $current = $contents->loadContent($contentId)->getFieldValue($linkField);
-        $existing = $current instanceof RelationListValue ? array_map('intval', $current->destinationContentIds) : [];
+        $existing = $current instanceof RelationListValue ? array_map(intval(...), $current->destinationContentIds) : [];
 
         $draft = $contents->createContentDraft($info);
         $struct = $contents->newContentUpdateStruct();

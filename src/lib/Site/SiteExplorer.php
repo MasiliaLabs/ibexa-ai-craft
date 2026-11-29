@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Masilia\IbexaAiCraft\Site;
 
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
+use Masilia\Contracts\IbexaAi\Site\SiteLocations;
+use Masilia\Contracts\IbexaBlocks\ShownBlocks;
 use Masilia\IbexaAiCraft\Catalog\BlockCatalog;
 use Masilia\IbexaAiCraft\Catalog\ContentCatalog;
 use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
-use Masilia\Contracts\IbexaAi\Site\SiteLocations;
-use Masilia\Contracts\IbexaBlocks\ShownBlocks;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
@@ -23,15 +23,15 @@ final readonly class SiteExplorer
 {
     public function __construct(
         private SiteAccessServiceInterface $siteAccessService,
-        private SiteLocations              $locations,
-        private SiteTree                   $tree,
-        private ParentCandidates           $parents,
-        private BlockCatalog               $blocks,
-        private LoggerInterface            $aiLogger,
-        private ?ContentCatalog            $contentCatalog = null,
-        private ConventionsSource                $conventionsSource = new Conventions(),
+        private SiteLocations $locations,
+        private SiteTree $tree,
+        private ParentCandidates $parents,
+        private BlockCatalog $blocks,
+        private LoggerInterface $aiLogger,
+        private ?ContentCatalog $contentCatalog = null,
+        private ConventionsSource $conventionsSource = new Conventions(),
         /** With masilia/ibexa-blocks: the block types the design of the site can show; the others are left out of the answer */
-        private ?ShownBlocks               $shownBlocks = null,
+        private ?ShownBlocks $shownBlocks = null,
     ) {
     }
 

@@ -33,7 +33,7 @@ final class SiteConfigSetStatusCapability extends AbstractCapability
     public function description(): string
     {
         return 'Activates a site of the registry: its siteaccesses answer on their hosts, and visitors may log in (the Anonymous role is updated). Or disables it: they stop answering, and the contents stay. '
-            . 'An active site must be valid: its hosts, root and design are checked again. The siteaccess that is the default one cannot be disabled.';
+            .'An active site must be valid: its hosts, root and design are checked again. The siteaccess that is the default one cannot be disabled.';
     }
 
     public function inputSchema(): array

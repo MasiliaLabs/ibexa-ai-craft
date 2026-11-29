@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAiCraft\Capability;
 
+use LogicException;
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Preview;
@@ -64,10 +65,10 @@ final class NewsletterSubscribersCapability extends AbstractCapability
 
     public function execute(array $arguments): CapabilityResult
     {
-        $subscribers = $this->subscribers ?? throw new \LogicException('validate() refuses a project without a newsletter.');
+        $subscribers = $this->subscribers ?? throw new LogicException('validate() refuses a project without a newsletter.');
 
         $list = isset($arguments['list']) && $arguments['list'] !== '' ? (string) $arguments['list'] : null;
 
-        return CapabilityResult::ok(sprintf('%d subscriber(s)%s.', $subscribers->count($list), $list !== null ? ' in the list ' . $list : ''), ['count' => $subscribers->count($list), 'latest' => $subscribers->latest((int) ($arguments['limit'] ?? 20), $list)]);
+        return CapabilityResult::ok(sprintf('%d subscriber(s)%s.', $subscribers->count($list), $list !== null ? ' in the list '.$list : ''), ['count' => $subscribers->count($list), 'latest' => $subscribers->latest((int) ($arguments['limit'] ?? 20), $list)]);
     }
 }

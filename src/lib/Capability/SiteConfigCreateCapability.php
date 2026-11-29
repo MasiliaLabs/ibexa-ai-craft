@@ -31,9 +31,9 @@ final class SiteConfigCreateCapability extends AbstractCapability
     public function description(): string
     {
         return 'Creates the configuration of a site in the registry, as a draft (nothing is served yet; activate it with site.config.set_status). '
-            . 'The site structure (the contents) is made by site.create_structure: in one propose_changes write "$site.home_page_location_id" for root_location_id and "$site.layout_id" for layout_id. '
-            . 'Choose the design, languages and base group among site.config.describe options. Each siteaccess has a host and, when a host holds several, a prefix ("fr" for /fr); the one without a prefix is at the root of the host. '
-            . 'The hosts must also answer at the server (DNS, certificate): the registry does not set that.';
+            .'The site structure (the contents) is made by site.create_structure: in one propose_changes write "$site.home_page_location_id" for root_location_id and "$site.layout_id" for layout_id. '
+            .'Choose the design, languages and base group among site.config.describe options. Each siteaccess has a host and, when a host holds several, a prefix ("fr" for /fr); the one without a prefix is at the root of the host. '
+            .'The hosts must also answer at the server (DNS, certificate): the registry does not set that.';
     }
 
     public function inputSchema(): array

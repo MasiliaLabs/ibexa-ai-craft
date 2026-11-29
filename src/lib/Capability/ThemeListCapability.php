@@ -6,9 +6,9 @@ namespace Masilia\IbexaAiCraft\Capability;
 
 use Masilia\Contracts\IbexaAi\Os\AbstractCapability;
 use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
-use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaBlocks\Themes;
+use stdClass;
 
 final class ThemeListCapability extends AbstractCapability
 {
@@ -33,7 +33,7 @@ final class ThemeListCapability extends AbstractCapability
 
     public function inputSchema(): array
     {
-        return ['type' => 'object', 'properties' => new \stdClass()];
+        return ['type' => 'object', 'properties' => new stdClass()];
     }
 
     public function risk(): Risk
