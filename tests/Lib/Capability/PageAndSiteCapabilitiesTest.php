@@ -17,10 +17,8 @@ use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
 use Masilia\Contracts\IbexaBlocks\ShownBlocks;
 use Masilia\Contracts\IbexaBlocks\ShownViews;
-use Masilia\Contracts\IbexaBlocks\Subscribers;
 use Masilia\Contracts\IbexaBlocks\Themes;
 use Masilia\IbexaAiCraft\Capability\ItemTypesCapability;
-use Masilia\IbexaAiCraft\Capability\NewsletterSubscribersCapability;
 use Masilia\IbexaAiCraft\Capability\PageBlockMoveCapability;
 use Masilia\IbexaAiCraft\Capability\PageBlockRemoveCapability;
 use Masilia\IbexaAiCraft\Capability\PageBlocks;
@@ -151,19 +149,6 @@ final class PageAndSiteCapabilitiesTest extends TestCase
         self::assertStringContainsString('no design "nope"', (string) $check->validate(['design' => 'nope']));
         self::assertNull($check->validate(['design' => 'acme']));
         self::assertSame('1 error(s), 1 notice(s).', $check->execute(['design' => 'acme'])->message);
-    }
-
-    public function testTheNewsletterIsReadOnlyWhenItIsTurnedOnAndAsPersonalData(): void
-    {
-        self::assertSame('The newsletter is not turned on for this project.', (new NewsletterSubscribersCapability())->validate([]));
-        $subscribers = $this->createMock(Subscribers::class);
-        $subscribers->method('count')->willReturn(2);
-        $subscribers->method('latest')->with(5)->willReturn([['email' => 'a@example.org', 'name' => null, 'confirmed' => true, 'active' => true, 'subscribed_at' => '2026-11-01T10:00:00+00:00']]);
-        $capability = new NewsletterSubscribersCapability($subscribers);
-
-        self::assertNull($capability->validate([]));
-        self::assertSame(2, $capability->execute(['limit' => 5])->data['count']);
-        self::assertSame(\Masilia\Contracts\IbexaAi\Os\Risk::ACCESS, $capability->risk());
     }
 
     public function testTheItemsASiteListsAreItsCardsThatAreNotBlocks(): void

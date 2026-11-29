@@ -35,7 +35,7 @@
         "php": ">=8.3",
         "ibexa/core": "^5.0",
         "masilia/ibexa-ai": "^3.0",
-        "masilia/ibexa-blocks": "^0.9",
+        "masilia/ibexa-blocks": "^0.9 || ^0.10",
         "masilia/ibexa-sites": "^0.3",
         "psr/cache": "^3.0",
         "psr/log": "^3.0",
@@ -75,5 +75,8 @@
         "branch-alias": {
             "dev-main": "3.0.x-dev"
         }
+    },
+    "suggest": {
+        "masilia/ibexa-newsletter": "The assistant reads the newsletter subscribers (newsletter.subscribers.list): that capability is in this package since masilia/ibexa-ai-craft 4"
     }
 }

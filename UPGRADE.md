@@ -4,7 +4,8 @@ What to change in your project when you move to a version that breaks something.
 
 ## From 3.x to 4.0
 
-- Requires `masilia/ibexa-blocks` `^0.9` (it was `^0.8`): `composer update masilia/ibexa-ai-craft masilia/ibexa-blocks`. Nothing else changes for the assistant: it follows the same conventions as before.
+- Requires `masilia/ibexa-blocks` `^0.9 || ^0.10` (it was `^0.8`): `composer update masilia/ibexa-ai-craft masilia/ibexa-blocks`. The assistant follows the same conventions as before.
+- **The capability `newsletter.subscribers.list` is in `masilia/ibexa-newsletter`.** `composer require masilia/ibexa-newsletter` if the assistant is to read the subscribers (the newsletter of `masilia/ibexa-blocks` is that package since `ibexa-blocks` 0.10). The name, the arguments and the risk tier (access, administrators only) are the same.
 - A project that replaced the service `Masilia\Bundle\IbexaAiCraft\DependencyInjection\BlocksConventions` and passed it the `SettingsProvider` of blocks as `$blocks` passes it any `Masilia\Contracts\IbexaBlocks\SharedConventions` now (blocks aliases that contract to its `SettingsProvider`).
 
 ## From 2.x to 3.0
