@@ -74,7 +74,7 @@ final readonly class SiteBuilder
 
         $blocks = $this->conventionsSource->conventions()->blocksField;
         foreach ([
-            [$this->conventionsSource->conventions()->siteType, ($arguments['generate_images'] ?? true) ? [...self::SITE_FIELDS, self::FAVICON_FIELD] : self::SITE_FIELDS],
+            [$this->conventionsSource->conventions()->siteType, self::generatesImages($arguments) ? [...self::SITE_FIELDS, self::FAVICON_FIELD] : self::SITE_FIELDS],
             [$this->conventionsSource->conventions()->layoutType, $this->layoutFields()],
             [$this->conventionsSource->conventions()->homePageType, [...self::HOME_FIELDS, $blocks]],
             [$this->conventionsSource->conventions()->pageType, [...self::PAGE_FIELDS, $blocks]],
@@ -142,12 +142,12 @@ final readonly class SiteBuilder
             'media_folder_id' => $media,
             'pages' => $pages,
             // After the transaction: an image that cannot be made does not undo the site.
-            'favicon' => ($arguments['generate_images'] ?? true) && $this->favicon($site, $name, $language),
+            'favicon' => self::generatesImages($arguments) && $this->favicon($site, $name, $language),
         ];
     }
 
     /**
-     * @param list<mixed> $pages
+     * @param array<mixed> $pages As the model gave them: {@see pagesProblem()} has checked them
      *
      * @return list<array<string, mixed>>
      */
@@ -163,8 +163,9 @@ final readonly class SiteBuilder
             ], $language);
             $this->blocksFolders?->ensureIfPossible($id, $language);
             $entry = ['content_id' => $id, 'location_id' => $location, 'title' => $title];
-            if (!empty($page['children'])) {
-                $entry['children'] = $this->pages((array) $page['children'], $location, $language);
+            $children = self::childrenOf($page);
+            if ($children !== []) {
+                $entry['children'] = $this->pages($children, $location, $language);
             }
             $created[] = $entry;
         }
@@ -184,7 +185,7 @@ final readonly class SiteBuilder
             throw new RuntimeException(sprintf('The %s was created without a location.', $type));
         }
 
-        return [(int) $published->content->getId(), (int) $published->location->getId()];
+        return [$published->content->getId(), $published->location->getId()];
     }
 
     private function favicon(int $siteId, string $name, string $language): bool
@@ -266,11 +267,12 @@ final readonly class SiteBuilder
             if (!is_array($page) || !is_string($page['title'] ?? null) || trim($page['title']) === '') {
                 return sprintf('Page %d (level %d) has no title.', $index + 1, $depth);
             }
-            if (!empty($page['children'])) {
+            $children = self::childrenOf($page);
+            if ($children !== []) {
                 if ($depth >= self::MAX_DEPTH) {
                     return sprintf('Pages are nested %d levels deep at most.', self::MAX_DEPTH);
                 }
-                $problem = $this->pagesProblem((array) $page['children'], $depth + 1);
+                $problem = $this->pagesProblem($children, $depth + 1);
                 if ($problem !== null) {
                     return sprintf('Page "%s": %s', $page['title'], $problem);
                 }
@@ -280,15 +282,38 @@ final readonly class SiteBuilder
         return null;
     }
 
-    /** @param list<mixed> $pages */
+    /** @param array<mixed> $pages */
     private static function pageCount(array $pages): int
     {
         $count = 0;
         foreach ($pages as $page) {
-            $count += 1 + (is_array($page) && !empty($page['children']) ? self::pageCount((array) $page['children']) : 0);
+            $count += 1 + self::pageCount(self::childrenOf($page));
         }
 
         return $count;
+    }
+
+    /**
+     * The children of a page as the model gave them: none when it gives none (absent, null or empty), what it gave otherwise,
+     * so that a child which is not a page is reported by {@see pagesProblem()}.
+     *
+     * @return array<mixed>
+     */
+    private static function childrenOf(mixed $page): array
+    {
+        $children = is_array($page) ? ($page['children'] ?? null) : null;
+
+        return $children === null || $children === [] ? [] : (array) $children;
+    }
+
+    /**
+     * Whether the site gets its images (a favicon): yes unless the model says no.
+     *
+     * @param array<string, mixed> $arguments
+     */
+    public static function generatesImages(array $arguments): bool
+    {
+        return filter_var($arguments['generate_images'] ?? true, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? true;
     }
 
     /** @param array<string, mixed> $arguments */

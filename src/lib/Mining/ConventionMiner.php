@@ -7,6 +7,7 @@ namespace Masilia\IbexaAiCraft\Mining;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
+use Ibexa\Core\FieldType\RelationList\Value as RelationListValue;
 use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Throwable;
@@ -63,13 +64,14 @@ final readonly class ConventionMiner
             $info = $hit->valueObject;
             try {
                 $page = $contents->loadContent($info->id);
-                $ids = $page->getFieldValue($this->conventionsSource->conventions()->blocksField)->destinationContentIds ?? [];
+                $blocksValue = $page->getFieldValue($this->conventionsSource->conventions()->blocksField);
+                $ids = $blocksValue instanceof RelationListValue ? $blocksValue->destinationContentIds : [];
             } catch (Throwable) {
                 continue;
             }
 
             $blocks = [];
-            foreach (array_slice(array_map('intval', (array) $ids), 0, self::MAX_BLOCKS_PER_PAGE) as $blockId) {
+            foreach (array_slice(array_map('intval', $ids), 0, self::MAX_BLOCKS_PER_PAGE) as $blockId) {
                 try {
                     $block = $contents->loadContent($blockId);
                 } catch (Throwable) {
@@ -83,12 +85,12 @@ final readonly class ConventionMiner
                 }
                 $entry = ['type' => $type->identifier, 'filled' => $filled];
                 $itemsValue = $block->getFieldValue($this->conventionsSource->conventions()->itemsFieldFor($type->identifier));
-                if ($itemsValue !== null && isset($itemsValue->destinationContentIds)) {
-                    $entry['children'] = count((array) $itemsValue->destinationContentIds);
+                if ($itemsValue instanceof RelationListValue) {
+                    $entry['children'] = count($itemsValue->destinationContentIds);
                 }
                 $blocks[] = $entry;
             }
-            $pages[] = ['title' => (string) $info->name, 'blocks' => $blocks];
+            $pages[] = ['title' => $info->name, 'blocks' => $blocks];
         }
 
         return $pages;

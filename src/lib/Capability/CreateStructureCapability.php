@@ -78,15 +78,17 @@ final class CreateStructureCapability extends AbstractCapability
     {
         $titles = array_map(static fn ($page): string => is_array($page) ? (string) ($page['title'] ?? '') : '', array_values((array) $arguments['pages']));
 
+        $pageTitles = implode(', ', array_filter($titles, static fn (string $title): bool => $title !== ''));
+
         return new Preview(
             'Create a site',
             [
                 ['Site', (string) $arguments['site_name']],
                 ['Domain', (string) $arguments['domain']],
-                ['Pages', implode(', ', array_filter($titles)) ?: 'none'],
+                ['Pages', $pageTitles !== '' ? $pageTitles : 'none'],
                 ['Language', (string) ($arguments['language'] ?? 'default')],
             ],
-            [($arguments['generate_images'] ?? true)
+            [SiteBuilder::generatesImages($arguments)
                 ? 'Creates the site container, layout, home page, media folders and the pages, then generates the favicon.'
                 : 'Creates the site container, layout, home page, media folders and the pages.'],
         );

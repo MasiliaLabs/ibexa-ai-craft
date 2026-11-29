@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace Masilia\IbexaAiCraft\Site;
 
 use Ibexa\Contracts\Core\Repository\Repository;
+use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
+use Ibexa\Core\FieldType\RelationList\Value as RelationListValue;
 use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Masilia\Contracts\IbexaAi\Content\ContentWriter;
 use Masilia\Contracts\IbexaAi\Content\Languages;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -39,7 +42,7 @@ final readonly class ItemsCreator
     /**
      * What is wrong with the request, without writing anything: the content, the field, the types of the items.
      *
-     * @param list<array<string, mixed>> $items
+     * @param array<mixed> $items As the model gave them
      */
     public function problem(int $contentId, string $linkField, array $items, ?string $language = null): ?string
     {
@@ -89,7 +92,7 @@ final readonly class ItemsCreator
     }
 
     /**
-     * @param list<array<string, mixed>> $items
+     * @param array<mixed> $items what the model sent: nothing says yet that it is a list of objects
      */
     private function itemsProblem(ContentType $parentType, string $linkField, array $items, int $depth): ?string
     {
@@ -142,7 +145,7 @@ final readonly class ItemsCreator
     }
 
     /**
-     * @param list<array<string, mixed>>   $items
+     * @param array<mixed>                 $items    As the model gave them: {@see itemsProblem()} has checked them
      * @param array<int, list<int>>        $children Filled with the items created under each item
      *
      * @return list<int>
@@ -155,12 +158,12 @@ final readonly class ItemsCreator
 
         $folder = $this->holdsPageBlocks($info->getContentType()->identifier, $linkField)
             ? (new BlocksFolders($this->repository, $this->conventionsSource))->ensure($contentId, $lang)
-            : $this->folderUnder($info->getMainLocation()->id, trim(($info->name ?? 'items') . ' items') ?: 'items', $lang);
+            : $this->folderUnder($this->mainLocationOf($info), trim($info->name . ' items'), $lang);
 
         $ids = [];
         foreach ($items as $item) {
             $type = (string) $item['type'];
-            $itemId = (int) $this->writer->create($type, [$folder], (array) ($item['fields'] ?? []), $lang)->content->getId();
+            $itemId = $this->writer->create($type, [$folder], (array) ($item['fields'] ?? []), $lang)->content->getId();
             $ids[] = $itemId;
             if (isset($item['items'])) {
                 $children[$itemId] = $this->createUnder($itemId, $this->conventionsSource->conventions()->itemsFieldFor($type), (array) $item['items'], $lang, $children);
@@ -178,6 +181,11 @@ final readonly class ItemsCreator
         return $linkField === $this->conventionsSource->conventions()->blocksField && in_array($contentType, [$this->conventionsSource->conventions()->pageType, $this->conventionsSource->conventions()->homePageType], true);
     }
 
+    private function mainLocationOf(ContentInfo $info): int
+    {
+        return $info->mainLocationId ?? throw new RuntimeException(sprintf('The content %d has no location.', $info->id));
+    }
+
     /**
      * The folder the items go in: the one next to the content with that name, or a new one.
      */
@@ -185,7 +193,7 @@ final readonly class ItemsCreator
     {
         $locations = $this->repository->getLocationService();
         foreach ($locations->loadLocationChildren($locations->loadLocation($parentLocationId), 0, 100) as $child) {
-            if ($child->contentInfo->getContentType()->identifier === $this->conventionsSource->conventions()->folderType && strcasecmp((string) $child->getContent()->getName(), $name) === 0) {
+            if ($child->contentInfo->getContentType()->identifier === $this->conventionsSource->conventions()->folderType && strcasecmp($child->getContent()->getName(), $name) === 0) {
                 return $child->id;
             }
         }
@@ -195,7 +203,7 @@ final readonly class ItemsCreator
         $struct->setField(self::FOLDER_NAME, $name, $language);
         $draft = $contents->createContent($struct, [$locations->newLocationCreateStruct($parentLocationId)]);
 
-        return $contents->publishVersion($draft->getVersionInfo())->contentInfo->getMainLocation()->id;
+        return $this->mainLocationOf($contents->publishVersion($draft->getVersionInfo())->contentInfo);
     }
 
     /**
@@ -208,7 +216,7 @@ final readonly class ItemsCreator
         $contents = $this->repository->getContentService();
         $info = $contents->loadContentInfo($contentId);
         $current = $contents->loadContent($contentId)->getFieldValue($linkField);
-        $existing = $current !== null && isset($current->destinationContentIds) ? array_map('intval', (array) $current->destinationContentIds) : [];
+        $existing = $current instanceof RelationListValue ? array_map('intval', $current->destinationContentIds) : [];
 
         $draft = $contents->createContentDraft($info);
         $struct = $contents->newContentUpdateStruct();

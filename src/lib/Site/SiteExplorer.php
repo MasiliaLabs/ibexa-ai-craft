@@ -56,12 +56,11 @@ final readonly class SiteExplorer
                 // A block the theme of the site has no template for is not shown there (the page answers 404): do not offer it.
                 $shown = $this->shownBlocks?->forSiteaccess($matched) ?? [];
                 if ($shown !== []) {
-                    $identifier = static fn (mixed $block): string => (string) (is_array($block) ? ($block['identifier'] ?? '') : $block);
                     $notShownBlockTypes = array_values(array_unique(array_filter(
-                        array_map($identifier, [...$blockTypes, ...$parentBlocksAllowedTypes]),
+                        [...array_column($blockTypes, 'identifier'), ...$parentBlocksAllowedTypes],
                         static fn (string $type): bool => $type !== '' && !in_array($type, $shown, true),
                     )));
-                    $blockTypes = array_values(array_filter($blockTypes, static fn (mixed $block): bool => in_array($identifier($block), $shown, true)));
+                    $blockTypes = array_values(array_filter($blockTypes, static fn (array $block): bool => in_array($block['identifier'], $shown, true)));
                     $parentBlocksAllowedTypes = array_values(array_filter($parentBlocksAllowedTypes, static fn (string $type): bool => in_array($type, $shown, true)));
                 }
             }

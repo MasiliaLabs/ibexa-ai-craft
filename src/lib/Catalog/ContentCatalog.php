@@ -70,7 +70,7 @@ final class ContentCatalog
         foreach ($this->loadContentTypes() as $type) {
             $types[$type->getIdentifier()] = [
                 'identifier' => $type->getIdentifier(),
-                'name' => $type->getName(),
+                'name' => $type->getName() ?? $type->getIdentifier(),
                 'fields' => $this->schemas->fields($type),
             ];
         }
@@ -96,10 +96,6 @@ final class ContentCatalog
             }
 
             $types = $this->contentTypeService->loadContentTypes($group);
-            if (!is_iterable($types)) {
-                continue;
-            }
-
             foreach ($types as $type) {
                 $allTypes[] = $type;
             }
