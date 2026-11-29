@@ -9,7 +9,11 @@ use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use RuntimeException;
 use Throwable;
 
-/** Reads the blocks of a page, in the order they are shown: the relations of its blocks field. */
+/**
+ * Reads the blocks of a page, in the order they are shown: the relations of its blocks field.
+ *
+ * @internal
+ */
 readonly class PageBlocks
 {
     public function __construct(

@@ -13,6 +13,7 @@ use Masilia\IbexaAiCraft\Site\ItemsCreator;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Throwable;
 
+/** @internal */
 final class AddBlocksCapability extends AbstractCapability
 {
     public function __construct(

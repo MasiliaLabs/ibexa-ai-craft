@@ -11,7 +11,11 @@ use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaBlocks\Themes;
 
-/** Writes files of the project: it is off until the project says it may (masilia_ibexa_ai_craft.theme_creation). */
+/**
+ * Writes files of the project: it is off until the project says it may (masilia_ibexa_ai_craft.theme_creation).
+ *
+ * @internal
+ */
 final class ThemeCreateCapability extends AbstractCapability
 {
     public function __construct(

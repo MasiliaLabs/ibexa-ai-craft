@@ -12,6 +12,7 @@ use Masilia\Contracts\IbexaSites\SiteInvalid;
 use Masilia\Contracts\IbexaSites\SiteRegistry;
 use Masilia\IbexaAiCraft\Site\SiteConfigs;
 
+/** @internal */
 final class SiteConfigCreateCapability extends AbstractCapability
 {
     public function __construct(private readonly SiteRegistry $registry, private readonly SiteConfigs $configs)

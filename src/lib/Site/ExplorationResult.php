@@ -6,6 +6,8 @@ namespace Masilia\IbexaAiCraft\Site;
 
 /**
  * Output of the SiteExplorer worker — unified exploration snapshot.
+ *
+ * @internal
  */
 readonly class ExplorationResult
 {

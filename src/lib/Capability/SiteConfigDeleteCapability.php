@@ -13,6 +13,7 @@ use Masilia\Contracts\IbexaSites\SiteNotFound;
 use Masilia\Contracts\IbexaSites\SiteRegistry;
 use Masilia\IbexaAiCraft\Site\SiteConfigs;
 
+/** @internal */
 final class SiteConfigDeleteCapability extends AbstractCapability
 {
     public function __construct(private readonly SiteRegistry $registry, private readonly SiteConfigs $configs)

@@ -15,6 +15,8 @@ use Masilia\Contracts\IbexaSites\SiteStatus;
  * What the capabilities of site configuration share: the arguments they take, the site they make of them, and how a site is told
  * (in an answer and on an approval card). The rules of what a site may be are the registry's (masilia/ibexa-sites): this only
  * reads and writes the shapes.
+ *
+ * @internal
  */
 final readonly class SiteConfigs
 {

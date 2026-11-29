@@ -15,6 +15,8 @@ use Throwable;
  * Builds a page of blocks the way the assistant does, on whatever block types the page accepts here, and checks that
  * what must be refused is: a type the page does not take, an unknown language, a field that is not a list.
  * It deletes the page (and with it its blocks) at the end.
+ *
+ * @internal
  */
 final class CraftSelftestScenario implements SelftestScenario
 {

@@ -12,6 +12,7 @@ use Masilia\Contracts\IbexaSites\SiteRegistry;
 use Masilia\Contracts\IbexaSites\SiteSettings;
 use Masilia\IbexaAiCraft\Site\SiteConfigs;
 
+/** @internal */
 final class SiteConfigDescribeCapability extends AbstractCapability
 {
     public function __construct(

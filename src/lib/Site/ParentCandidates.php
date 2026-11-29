@@ -8,7 +8,11 @@ use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 
-/** Where a new page can go in a site: the contents of a type (the pages) under its root, by name. */
+/**
+ * Where a new page can go in a site: the contents of a type (the pages) under its root, by name.
+ *
+ * @internal
+ */
 readonly class ParentCandidates
 {
     public function __construct(private Repository $repository)

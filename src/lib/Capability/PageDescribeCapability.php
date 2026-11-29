@@ -11,6 +11,7 @@ use Masilia\Contracts\IbexaBlocks\ShownBlocks;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use RuntimeException;
 
+/** @internal */
 final class PageDescribeCapability extends AbstractCapability
 {
     public function __construct(

@@ -24,6 +24,8 @@ use Throwable;
  *
  * {@see problem()} says, without writing anything, what would stop the build; {@see build()} writes everything in one
  * transaction (a failure leaves nothing behind), then asks for the favicon, which can fail on its own.
+ *
+ * @internal
  */
 final readonly class SiteBuilder
 {

@@ -11,6 +11,8 @@ use Masilia\IbexaAiCraft\Support\ConventionsSource;
 /**
  * How sites are built here, told to the assistant: a page is made of blocks, a block can hold child items, and the order
  * in which they are created. The names (page type, blocks field…) come from the conventions of the project.
+ *
+ * @internal
  */
 final readonly class CraftSkill implements Skill
 {

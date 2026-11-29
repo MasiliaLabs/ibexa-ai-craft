@@ -18,6 +18,8 @@ use Throwable;
  * What the assistant needs to know of a front-office site before it builds pages there, in one answer: the siteaccesses
  * (the editor works in the admin, which is a siteaccess of its own), the one the user means (matched loosely: "acme
  * exit" is "acmeshop"), its root, its tree, where a page can go, and the blocks a page takes.
+ *
+ * @internal
  */
 final readonly class SiteExplorer
 {

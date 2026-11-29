@@ -10,6 +10,8 @@ use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 /**
  * Plain values for the required fields of a content type, so that a test can create a content of any type it finds
  * without knowing it. A type with a required field of a kind it cannot fill (an image, a relation) gets null.
+ *
+ * @internal
  */
 final class RequiredFields
 {

@@ -13,6 +13,7 @@ use Masilia\Contracts\IbexaBlocks\ShownViews;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Throwable;
 
+/** @internal */
 final class ItemTypesCapability extends AbstractCapability
 {
     public function __construct(

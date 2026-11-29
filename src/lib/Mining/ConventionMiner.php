@@ -14,6 +14,8 @@ use Throwable;
 /**
  * Reads the pages of a site and says how they are built: the blocks they use, in which order, and what is filled in.
  * It is what lets the assistant build a new page like the existing ones instead of from a general idea of a page.
+ *
+ * @internal
  */
 final readonly class ConventionMiner
 {

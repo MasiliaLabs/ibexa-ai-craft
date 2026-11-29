@@ -13,6 +13,8 @@ use RuntimeException;
 /**
  * The folder of the blocks of a page (or of the home page): found by its remote id (the one of the page and "_blocks"), then by
  * its name when someone made it by hand, and made, as a child of the page, when it is missing. The page must be a container.
+ *
+ * @internal
  */
 final readonly class BlocksFolders
 {
