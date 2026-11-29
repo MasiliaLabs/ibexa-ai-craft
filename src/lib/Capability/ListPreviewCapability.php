@@ -9,6 +9,7 @@ use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaBlocks\ListPreview;
 
+/** @internal */
 final class ListPreviewCapability extends AbstractCapability
 {
     public function __construct(private readonly ListPreview $lists)

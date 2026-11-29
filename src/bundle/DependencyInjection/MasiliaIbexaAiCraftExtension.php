@@ -9,6 +9,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
+/** @internal */
 final class MasiliaIbexaAiCraftExtension extends Extension
 {
     public function getAlias(): string

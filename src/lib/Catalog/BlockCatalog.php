@@ -12,6 +12,7 @@ use Masilia\IbexaAiCraft\Support\Conventions;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use Psr\Cache\CacheItemPoolInterface;
 
+/** @internal */
 final class BlockCatalog
 {
     private const string MATRIX = 'ibexa_matrix';

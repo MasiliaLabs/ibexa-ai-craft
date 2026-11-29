@@ -8,6 +8,8 @@ namespace Masilia\IbexaAiCraft\Support;
  * The folder that holds the blocks of a page, a child of that page: "<name of the page> Blocks". Its remote id is the one of
  * the page and "_blocks". The same rules as Masilia\IbexaBlocks\Content\BlocksFolder (masilia/ibexa-blocks 0.6), kept here so
  * that this package keeps accepting the older versions of that one.
+ *
+ * @internal
  */
 final class BlocksFolder
 {

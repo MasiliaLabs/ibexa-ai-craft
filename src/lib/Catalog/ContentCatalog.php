@@ -19,6 +19,8 @@ use Psr\Cache\CacheItemPoolInterface;
  * Complements BlockCatalog which only covers block layout types.
  * The content model of the site: the schema of each content type, as the assistant reads it (ContentTypeSchemas).
  * the LLM might propose in a plan.
+ *
+ * @internal
  */
 final class ContentCatalog
 {

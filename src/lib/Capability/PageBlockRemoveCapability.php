@@ -13,6 +13,7 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAiCraft\Support\ConventionsSource;
 use RuntimeException;
 
+/** @internal */
 final class PageBlockRemoveCapability extends AbstractCapability
 {
     public function __construct(

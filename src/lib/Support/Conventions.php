@@ -7,6 +7,8 @@ namespace Masilia\IbexaAiCraft\Support;
 /**
  * How the sites of a project are built, as the settings of the bundle: the part of the way of working that changes from
  * one project to the next. The defaults are the way the Masilia sites are built; another project sets its own.
+ *
+ * @internal
  */
 final readonly class Conventions implements ConventionsSource
 {

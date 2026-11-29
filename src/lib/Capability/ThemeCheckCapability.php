@@ -9,6 +9,7 @@ use Masilia\Contracts\IbexaAi\Os\CapabilityResult;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaBlocks\Themes;
 
+/** @internal */
 final class ThemeCheckCapability extends AbstractCapability
 {
     public function __construct(private readonly Themes $themes)

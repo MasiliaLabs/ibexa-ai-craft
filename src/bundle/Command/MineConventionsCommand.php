@@ -16,6 +16,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+/** @internal */
 #[AsCommand(
     name: 'masilia:ai:craft:mine',
     description: 'Read the pages of a site and show how they are built (blocks, order, what is filled in): what site.conventions tells the assistant.',

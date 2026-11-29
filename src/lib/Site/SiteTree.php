@@ -12,6 +12,8 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 /**
  * The tree of a site as the assistant reads it: the contents under a location, nested by their main location, a few
  * levels deep. It reads with the rights of the current user.
+ *
+ * @internal
  */
 readonly class SiteTree
 {

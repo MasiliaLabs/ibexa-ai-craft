@@ -11,6 +11,7 @@ use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaSites\SiteInvalid;
 use Masilia\Contracts\IbexaSites\SiteSettings;
 
+/** @internal */
 final class SiteConfigDefaultSiteaccessCapability extends AbstractCapability
 {
     public function __construct(private readonly SiteSettings $settings)

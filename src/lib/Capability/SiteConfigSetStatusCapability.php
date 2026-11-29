@@ -14,6 +14,7 @@ use Masilia\Contracts\IbexaSites\SiteRegistry;
 use Masilia\Contracts\IbexaSites\SiteStatus;
 use Masilia\IbexaAiCraft\Site\SiteConfigs;
 
+/** @internal */
 final class SiteConfigSetStatusCapability extends AbstractCapability
 {
     public function __construct(private readonly SiteRegistry $registry, private readonly SiteConfigs $configs)

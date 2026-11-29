@@ -10,6 +10,7 @@ use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\IbexaAiCraft\Site\SiteBuilder;
 
+/** @internal */
 final class CreateStructureCapability extends AbstractCapability
 {
     public function __construct(private readonly SiteBuilder $builder)

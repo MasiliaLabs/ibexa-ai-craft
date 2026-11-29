@@ -7,6 +7,8 @@ namespace Masilia\IbexaAiCraft\Mining;
 /**
  * What a set of pages says about how pages are built here: which blocks they use, in what order, with what filled in.
  * It works on a plain description of the pages (see summarize), so it knows nothing of Ibexa.
+ *
+ * @internal
  */
 final class PagePatterns
 {

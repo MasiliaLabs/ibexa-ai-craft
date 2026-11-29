@@ -12,6 +12,8 @@ use Masilia\IbexaAiCraft\Support\ConventionsSource;
  * How a site is built is defined once: when masilia/ibexa-blocks is installed, its conventions for the site of the request
  * are the ones the assistant follows, so that it builds pages the way the front office renders them. Without it, the settings
  * of this bundle are used. Asked each time: the site is that of the request.
+ *
+ * @internal
  */
 final readonly class BlocksConventions implements ConventionsSource
 {

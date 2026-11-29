@@ -12,6 +12,7 @@ use Masilia\Contracts\IbexaAi\Site\SiteLocations;
 use Masilia\IbexaAiCraft\Mining\ConventionMiner;
 use Throwable;
 
+/** @internal */
 final class ConventionsCapability extends AbstractCapability
 {
     public function __construct(

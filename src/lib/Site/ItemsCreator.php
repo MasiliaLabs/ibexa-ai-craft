@@ -21,6 +21,8 @@ use Throwable;
  * The items are created in a folder next to the content, then listed in a relation-list field of the content, which
  * gets a new version. An item can bring items of its own ("items" in its definition): they go in the field of the
  * item that holds child items. Everything is done in one transaction: a failing item undoes the others.
+ *
+ * @internal
  */
 final readonly class ItemsCreator
 {

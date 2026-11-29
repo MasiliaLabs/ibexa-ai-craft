@@ -11,7 +11,11 @@ use Masilia\Contracts\IbexaAi\Os\Preview;
 use Masilia\Contracts\IbexaAi\Os\Risk;
 use Masilia\Contracts\IbexaBlocks\Subscribers;
 
-/** Personal data (names and e-mail addresses): an administrator only, and it is the one that says so on the card. */
+/**
+ * Personal data (names and e-mail addresses): an administrator only, and it is the one that says so on the card.
+ *
+ * @internal
+ */
 final class NewsletterSubscribersCapability extends AbstractCapability
 {
     public function __construct(private readonly ?Subscribers $subscribers = null)
