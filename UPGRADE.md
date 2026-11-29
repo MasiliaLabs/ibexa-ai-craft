@@ -2,6 +2,11 @@
 
 What to change in your project when you move to a version that breaks something. The full list of changes is in the [CHANGELOG](CHANGELOG.md).
 
+## From 3.x to 4.0
+
+- Requires `masilia/ibexa-blocks` `^0.9` (it was `^0.8`): `composer update masilia/ibexa-ai-craft masilia/ibexa-blocks`. Nothing else changes for the assistant: it follows the same conventions as before.
+- A project that replaced the service `Masilia\Bundle\IbexaAiCraft\DependencyInjection\BlocksConventions` and passed it the `SettingsProvider` of blocks as `$blocks` passes it any `Masilia\Contracts\IbexaBlocks\SharedConventions` now (blocks aliases that contract to its `SettingsProvider`).
+
 ## From 2.x to 3.0
 
 - Requires `masilia/ibexa-blocks` `^0.8` (see its [UPGRADE.md](https://github.com/MasiliaLabs/ibexa-blocks/blob/main/UPGRADE.md): every setting is per site, under `system`). Update it first, and move its settings under `system.default` as that guide says.

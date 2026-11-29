@@ -11,7 +11,7 @@ services:
     Masilia\Bundle\IbexaAiCraft\DependencyInjection\BlocksConventions:
         arguments:
             $own: '%ibexa_ai_craft.conventions%'
-            $blocks: '@?Masilia\Bundle\IbexaBlocks\Site\SettingsProvider'
+            $blocks: '@?Masilia\Contracts\IbexaBlocks\SharedConventions'
     Masilia\IbexaAiCraft\Support\ConventionsSource: '@Masilia\Bundle\IbexaAiCraft\DependencyInjection\BlocksConventions'
 
     Masilia\IbexaAiCraft\Catalog\:
