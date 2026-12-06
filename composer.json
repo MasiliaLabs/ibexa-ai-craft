@@ -25,18 +25,12 @@
         "security": "https://github.com/MasiliaLabs/ibexa-ai-craft/security/policy"
     },
     "type": "ibexa-bundle",
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/MasiliaLabs/ibexa-dev-tools"
-        }
-    ],
     "require": {
-        "php": ">=8.3",
+        "php": "^8.3",
         "ibexa/core": "^5.0",
         "masilia/ibexa-ai": "^3.0",
-        "masilia/ibexa-blocks": "^0.9 || ^0.10 || ^0.11 || ^0.12",
-        "masilia/ibexa-sites": "^0.3",
+        "masilia/ibexa-blocks": "^0.13",
+        "masilia/ibexa-sites": "^1.0",
         "psr/cache": "^3.0",
         "psr/log": "^3.0",
         "symfony/config": "^7.4",
@@ -45,7 +39,7 @@
         "symfony/http-kernel": "^7.4"
     },
     "require-dev": {
-        "masilia/ibexa-dev-tools": "^0.2",
+        "masilia/ibexa-dev-tools": "^1.0",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5"
     },
@@ -73,7 +67,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "4.0.x-dev"
+            "dev-main": "4.1.x-dev"
         }
     },
     "suggest": {
