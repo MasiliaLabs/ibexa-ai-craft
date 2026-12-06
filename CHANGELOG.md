@@ -4,6 +4,12 @@ All notable changes to `masilia/ibexa-ai-craft` are documented here. The format 
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-06
+
+### Changed
+- Requires `masilia/ibexa-sites` `^1.0` (it was `^0.3`) and `masilia/ibexa-blocks` `^0.13` (it was `^0.9 || ^0.10 || ^0.11 || ^0.12`), and PHP `^8.3` (it was `>=8.3`, which also allowed PHP 9). The range of blocks is one version because `masilia/ibexa-sites` 1.0 refuses an older one (`conflict`), and a range that Composer could not install would only look wide. Update them together: `composer update masilia/ibexa-ai-craft masilia/ibexa-blocks masilia/ibexa-sites`. The capabilities, the conventions and what the assistant does are the same.
+- The tools of the CI come from Packagist (`masilia/ibexa-dev-tools` `^1.0`: no `repositories` entry is left), the shared workflows are pinned to a tag, and the comparison with the previous version (`roave/backward-compatibility-check`) now stops a release that breaks the API without saying so.
+
 ## [4.0.2] - 2026-11-30
 
 ### Changed
@@ -106,7 +112,8 @@ First release: how Masilia sites are built, for the Ibexa AI OS.
 - `site.conventions`: how the pages of a site are built, mined from the pages themselves.
 - A self-test scenario for the page-of-blocks flow.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.0.2...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.1.0...HEAD
+[4.1.0]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.0.2...4.1.0
 [4.0.2]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.0.1...4.0.2
 [4.0.1]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.0.0...4.0.1
 [4.0.0]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/3.0.0...4.0.0
