@@ -4,6 +4,12 @@ All notable changes to `masilia/ibexa-ai-craft` are documented here. The format 
 
 ## [Unreleased]
 
+## [4.1.1] - 2026-12-08
+
+### Changed
+- Requires `masilia/ibexa-ai` `^3.1` (it was `^3.0`: 3.0.0 needs the kit `^0.2`, which cannot be installed with `^1.0` that `masilia/ibexa-sites` 1.0 needs).
+- Works with `masilia/ibexa-blocks` 0.14 (`^0.13 || ^0.14`). 0.14 removes the adapter of the Novactive menu manager and nothing else of what this package uses (the contracts of blocks); the tests run on both 0.13 and 0.14.
+
 ## [4.1.0] - 2026-12-06
 
 ### Changed
@@ -112,7 +118,8 @@ First release: how Masilia sites are built, for the Ibexa AI OS.
 - `site.conventions`: how the pages of a site are built, mined from the pages themselves.
 - A self-test scenario for the page-of-blocks flow.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.1.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.1.1...HEAD
+[4.1.1]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.1.0...4.1.1
 [4.1.0]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.0.2...4.1.0
 [4.0.2]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.0.1...4.0.2
 [4.0.1]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.0.0...4.0.1
