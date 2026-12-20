@@ -29,7 +29,7 @@
         "php": "^8.3",
         "ibexa/core": "^5.0",
         "masilia/ibexa-ai": "^3.1",
-        "masilia/ibexa-blocks": "^0.13 || ^0.14",
+        "masilia/ibexa-blocks": "^0.13 || ^0.14 || ^0.15 || ^0.16",
         "masilia/ibexa-sites": "^1.0",
         "psr/cache": "^3.0",
         "psr/log": "^3.0",
