@@ -4,6 +4,12 @@ All notable changes to `masilia/ibexa-ai-craft` are documented here. The format 
 
 ## [Unreleased]
 
+## [4.1.2] - 2026-12-20
+
+### Changed
+- Works with `masilia/ibexa-blocks` 0.15 and 0.16 (`^0.13 || ^0.14 || ^0.15 || ^0.16`). They only add (the menu provider of the current page, the SEO head contract) and remove nothing this package uses; the tests and PHPStan pass against 0.16.
+- CI and release use the shared workflows of `ibexa-dev-tools` 1.0.7 (it ignores the `api-platform/core` advisories).
+
 ## [4.1.1] - 2026-12-08
 
 ### Changed
@@ -118,7 +124,8 @@ First release: how Masilia sites are built, for the Ibexa AI OS.
 - `site.conventions`: how the pages of a site are built, mined from the pages themselves.
 - A self-test scenario for the page-of-blocks flow.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.1.1...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.1.2...HEAD
+[4.1.2]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.1.1...4.1.2
 [4.1.1]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.1.0...4.1.1
 [4.1.0]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.0.2...4.1.0
 [4.0.2]: https://github.com/MasiliaLabs/ibexa-ai-craft/compare/4.0.1...4.0.2
